@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AJT戰情" />
+  <title>AJT 勇鷹高教機 機隊修護管制戰情儀表板</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    /* Prevent iOS Safari auto-zoom on form controls */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(51, 65, 85, 0.72);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+    }
+    .safe-top {
+      padding-top: calc(0.65rem + var(--sat));
+    }
+    .safe-bottom-nav {
+      padding-bottom: calc(0.5rem + var(--sab));
+    }
+    .main-bottom-space {
+      padding-bottom: calc(5.75rem + var(--sab));
+    }
+    .tail-chip {
+      font-variant-numeric: tabular-nums;
+    }
+    .bottom-tab.active {
+      color: #38bdf8;
+    }
+    .bottom-tab.active .tab-pill {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .ctrl-filter-btn.active {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #f59e0b;
+    }
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-sheet {
+      transform: translateY(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: calc(1rem + var(--sab));
+    }
+    .drawer-backdrop.open .drawer-sheet {
+      transform: translateY(0);
+    }
+    .highlight-pulse {
+      animation: highlightPulse 1.4s ease-out;
+    }
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); border-color: #fbbf24; }
+      70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); border-color: #f59e0b; }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 z-[80] hidden items-center gap-2 rounded-full bg-slate-800/95 border border-slate-600 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-2xl max-w-[92vw] backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastMsg" class="truncate"></span>
+  </div>
+
+  <!-- Sticky Mobile Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/92 backdrop-blur-md safe-top pb-2.5 px-3.5">
+    <div class="max-w-3xl mx-auto space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400">
+            <i data-lucide="radar" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">AJT 勇鷹修護戰情儀表板</h1>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+              <span id="saveStatusDot" class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span id="saveStatusText" class="truncate">自動存檔就緒</span>
+            </div>
+          </div>
+        </div>
+        <button id="openImportBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 active:bg-emerald-500 px-3.5 min-h-[44px] text-xs font-semibold text-white shadow-lg shadow-emerald-950/40 transition">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          <span>匯入日報</span>
+        </button>
+      </div>
+
+      <!-- Date Selector & Standard Bar -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <select id="dateSelect" aria-label="選擇管制日期" class="w-full appearance-none rounded-xl bg-slate-900 border border-slate-700/90 pl-3 pr-9 py-2 min-h-[44px] text-sm font-semibold text-white focus:outline-none focus:border-blue-500"></select>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"></i>
+        </div>
+        <div class="shrink-0 rounded-xl bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 text-center leading-tight min-h-[44px] flex flex-col justify-center">
+          <span class="text-[10px] text-slate-400">目標基準</span>
+          <span class="text-xs font-bold text-amber-300">73.00%</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3.5 pt-4 main-bottom-space space-y-4">
+
+    <!-- Storage Warning Banner (only shown if private browsing blocks localStorage) -->
+    <div id="storageWarnBanner" class="hidden rounded-2xl bg-rose-950/60 border border-rose-500/40 p-3.5 text-xs text-rose-200 leading-relaxed">
+      <div class="font-bold text-rose-300 mb-1 flex items-center gap-1.5">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <span>偵測到目前環境無法寫入本機存檔</span>
+      </div>
+      <p>若您正使用「無痕／私密瀏覽」或 App 內建預覽，請改用手機 Safari／Chrome 一般分頁開啟網址，或使用「匯入日報」內的 JSON 備份／複製存檔碼保存資料。</p>
+    </div>
+
+    <!-- TAB 1: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-4">
+      <!-- 2x2 Mobile KPI Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Readiness Rate -->
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>今日妥善率</span>
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i>
+          </div>
+          <div class="mt-1.5">
+            <div id="kpiRate" class="text-2xl font-extrabold tracking-tight">--</div>
+            <span id="kpiTargetBadge" class="mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold">--</span>
+          </div>
+          <div id="kpiServiceable" class="mt-2 text-[11px] text-slate-400">妥善 -- / 不妥善 --</div>
+        </div>
+
+        <!-- Flyable & Controlled Trigger -->
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>可直接派飛</span>
+            <i data-lucide="navigation" class="w-3.5 h-3.5 text-sky-400"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1">
+            <span id="kpiFlyable" class="text-2xl font-extrabold text-sky-300">--</span>
+            <span class="text-xs text-slate-400">架</span>
+          </div>
+          <button id="kpiCtrlBtn" type="button" class="mt-2 w-full inline-flex items-center justify-between gap-1 rounded-xl bg-amber-500/18 active:bg-amber-500/30 border border-amber-500/45 px-2.5 py-2 min-h-[38px] text-[11px] font-bold text-amber-300 transition">
+            <span class="flex items-center gap-1 truncate">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5 shrink-0"></i>
+              <span id="kpiCtrlBtnText" class="truncate">管制與不可飛 -- 架</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 shrink-0"></i>
+          </button>
+        </div>
+
+        <!-- Total Fleet -->
+        <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>機隊總機數</span>
+            <i data-lucide="plane" class="w-3.5 h-3.5 text-blue-400"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiTotal" class="text-2xl font-extrabold text-white">--</span>
+            <span class="text-[11px] text-slate-400">架 (不含1130)</span>
+          </div>
+          <div id="kpiBaseSplit" class="mt-2 text-[11px] text-slate-400">岡山 -- ｜ 臺東 -- 可飛</div>
+        </div>
+
+        <!-- >5 Days Alert & NMCS -->
+        <button id="kpiOver5CardBtn" type="button" class="glass-card rounded-2xl p-3.5 flex flex-col justify-between text-left active:border-rose-500/60 transition">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 w-full">
+            <span>逾5天警戒 / 待件</span>
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-400"></i>
+          </div>
+          <div class="mt-1.5 flex items-baseline gap-1.5">
+            <span id="kpiOver5" class="text-2xl font-extrabold text-rose-400">--</span>
+            <span class="text-[11px] text-slate-400">逾5天</span>
+            <span class="text-slate-600">|</span>
+            <span id="kpiNmcs" class="text-lg font-bold text-amber-300">--</span>
+            <span class="text-[11px] text-slate-400">待件</span>
+          </div>
+          <div id="kpiOver5List" class="mt-2 text-[11px] text-rose-300 truncate w-full">警戒：--</div>
+        </button>
+      </div>
+
+      <!-- Controlled Non-Fly Overview Card (High Priority for Quick Tap) -->
+      <div class="glass-card rounded-2xl p-4 border-amber-500/30">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+              <span>管制與不可飛明細</span>
+            </h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">點擊機號或右側按鈕，即可查看完整不派飛原因</p>
+          </div>
+          <button id="openCtrlModalBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-xl bg-amber-500/15 active:bg-amber-500/30 border border-amber-500/40 px-3 min-h-[40px] text-xs font-semibold text-amber-300 transition">
+            <span>全部明細</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="ctrlQuickList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Fleet Distribution Chart + Tappable Status Pills -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">當日機隊狀態結構分佈</h2>
+            <p class="text-[11px] text-slate-400">點選圓餅圖區塊或下方任一狀態按鈕查看明細</p>
+          </div>
+          <button id="chartOpenCtrlBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-lg bg-amber-500/15 active:bg-amber-500/30 border border-amber-500/35 px-2.5 py-1.5 text-[11px] font-semibold text-amber-300">
+            <i data-lucide="search" class="w-3 h-3"></i>
+            <span>查管制機</span>
+          </button>
+        </div>
+        <div class="relative h-56">
+          <canvas id="distChart"></canvas>
+        </div>
+        <!-- Mobile-friendly Tappable Status Bar -->
+        <div id="distQuickBtns" class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Historical Trend Chart -->
+      <div class="glass-card rounded-2xl p-4">
+        <div class="mb-3">
+          <h2 class="text-sm font-bold text-white">妥善率與可派飛歷史趨勢</h2>
+          <p class="text-[11px] text-slate-400">紅虛線為每日目標基準 (73.00%)</p>
+        </div>
+        <div class="relative h-56">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Base Allocation Cards -->
+      <div id="baseAllocationSection" class="space-y-3">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              <span>岡山基地（飛訓部）可派飛</span>
+            </h3>
+            <span id="gsCountBadge" class="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300">-- 架</span>
+          </div>
+          <div id="gsTails" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+              <span>臺東基地（七聯隊）可派飛</span>
+            </h3>
+            <span id="ttCountBadge" class="rounded-lg bg-sky-500/15 border border-sky-500/30 px-2.5 py-1 text-xs font-bold text-sky-300">-- 架</span>
+          </div>
+          <div id="ttTails" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Repairs & >5 Days -->
+    <section id="tab-repairs" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4">
+        <div class="flex flex-col gap-3 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-white">非計畫場修、週檢與廠修列管</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">凡非計畫場修累計逾 5 天者強制加註 🚨 紅色警戒</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 min-h-[44px]">
+            <span class="text-xs font-medium text-slate-200">僅顯示場修逾 5 天警戒機</span>
+            <input id="onlyOver5Toggle" type="checkbox" class="h-5 w-5 rounded border-slate-600 accent-rose-500 cursor-pointer" />
+          </div>
+        </div>
+        <div id="repairCards" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Parts & Cannibalization -->
+    <section id="tab-parts" class="tab-panel hidden space-y-4">
+      <!-- Search Box First on Mobile -->
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-white mb-1">單機待件與關鍵料件查詢</h2>
+        <p class="text-[11px] text-slate-400 mb-3">輸入機號（如 1135）或件名／料號（如 發電機、煞車盤、CMFD、DBCU）</p>
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="partSearchInput" type="search" placeholder="搜尋機號、料件名稱或料號..." class="w-full rounded-xl bg-slate-950 border border-slate-700 pl-10 pr-4 py-2.5 min-h-[44px] text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+        </div>
+        <div id="partSearchSummary" class="mt-2.5 text-xs text-sky-300 font-medium"></div>
+      </div>
+
+      <div id="nmcsCards" class="space-y-3"></div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-white mb-1">當日 TOP 10 關鍵缺件排行</h2>
+        <p class="text-[11px] text-slate-400 mb-3">受影響架數與總缺件件數</p>
+        <div class="relative h-80">
+          <canvas id="topPartsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-white mb-1">全機隊待件總項次與總件數趨勢</h2>
+        <p class="text-[11px] text-slate-400 mb-3">監控待件總量是否實質下降，防範局部拆件移轉假象</p>
+        <div class="relative h-56">
+          <canvas id="nmcsTrendChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Forecast & Contract -->
+    <section id="tab-forecast" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4">
+        <h2 class="text-sm font-bold text-white mb-1">未來 3 日兵力修妥預報（D+1 ～ D+3）</h2>
+        <p class="text-[11px] text-slate-400 mb-3">推估修妥後妥善率與維持 73.00% 目標情形</p>
+        <div id="forecastCards" class="space-y-3 mb-4"></div>
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/35 p-3.5 text-xs text-amber-100">
+          <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>關鍵督催要徑</span>
+          </div>
+          <p id="bottleneckText" class="leading-relaxed">--</p>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">勇案委商維護契約與甲方權益檢核</h2>
+        <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3.5 text-xs">
+          <div class="font-bold text-blue-300 mb-1">第 3.2 條第 17 款（妥善率完全責任）</div>
+          <p class="text-slate-300 leading-relaxed">合約商對機隊妥善率負完全責任。嚴禁以軍方部隊拆件工時（Cannibalization）掩蓋備料遲延，衍生拆裝工時與耗損應由承商吸收。</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3.5 text-xs">
+          <div class="font-bold text-emerald-300 mb-1">第 3.2 條第 23 款（每日妥善率核計）</div>
+          <p class="text-slate-300 leading-relaxed">落實每日妥善機與 NMCS 停飛時數核對；遭拆件轉移之待件機（如 1137、1124）應回溯原始缺件起算日，防範刷新停飛時數。</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3.5 text-xs">
+          <div class="font-bold text-rose-300 mb-1">第 17.7 條（計罰扣款與重工責任）</div>
+          <p class="text-slate-300 leading-relaxed">針對場修逾 5 天案件（如 1107 封膠重工、1129 長期復原、1113 查線）及發電機／CMFD 逾期未交貨項目，保留計罰與求償依據。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom 4-Tab Mobile Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 border-t border-slate-800 bg-slate-950/95 backdrop-blur-lg safe-bottom-nav pt-1.5 px-2" role="tablist">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1">
+      <button type="button" data-tab="overview" class="bottom-tab active flex flex-col items-center justify-center gap-0.5 py-1 min-h-[50px] text-slate-400 transition">
+        <div class="tab-pill rounded-full border border-transparent px-4 py-1 transition">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        </div>
+        <span class="text-[11px] font-semibold">總覽</span>
+      </button>
+
+      <button type="button" data-tab="repairs" class="bottom-tab relative flex flex-col items-center justify-center gap-0.5 py-1 min-h-[50px] text-slate-400 transition">
+        <div class="tab-pill relative rounded-full border border-transparent px-4 py-1 transition">
+          <i data-lucide="wrench" class="w-5 h-5"></i>
+          <span id="navOver5Badge" class="hidden absolute -top-1 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-[10px] font-bold text-white items-center justify-center shadow">0</span>
+        </div>
+        <span class="text-[11px] font-semibold">場修</span>
+      </button>
+
+      <button type="button" data-tab="parts" class="bottom-tab flex flex-col items-center justify-center gap-0.5 py-1 min-h-[50px] text-slate-400 transition">
+        <div class="tab-pill rounded-full border border-transparent px-4 py-1 transition">
+          <i data-lucide="package-search" class="w-5 h-5"></i>
+        </div>
+        <span class="text-[11px] font-semibold">待件</span>
+      </button>
+
+      <button type="button" data-tab="forecast" class="bottom-tab flex flex-col items-center justify-center gap-0.5 py-1 min-h-[50px] text-slate-400 transition">
+        <div class="tab-pill rounded-full border border-transparent px-4 py-1 transition">
+          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        </div>
+        <span class="text-[11px] font-semibold">預報</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Sheet Drawer 1: Controlled & Non-Fly Aircraft Details -->
+  <div id="ctrlDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center">
+    <div class="drawer-sheet w-full max-w-3xl max-h-[88vh] flex flex-col rounded-t-3xl bg-slate-900 border-t border-amber-500/45 shadow-2xl overflow-hidden">
+      <!-- Handle Bar -->
+      <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+        <div class="h-1.5 w-12 rounded-full bg-slate-700"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h3 class="text-sm font-bold text-white">管制與不可飛明細</h3>
+              <span id="ctrlModalDateBadge" class="rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-sky-300">--</span>
+            </div>
+            <p id="ctrlModalSummary" class="text-[11px] text-slate-400 truncate">--</p>
+          </div>
+        </div>
+        <button id="closeCtrlDrawerBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-300 active:bg-slate-700" aria-label="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Filter Bar & Add Button -->
+      <div class="px-4 py-2.5 border-b border-slate-800 bg-slate-950/50 flex items-center justify-between gap-2 shrink-0">
+        <div id="ctrlModalFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-filter="ALL" class="ctrl-filter-btn active shrink-0 rounded-xl border border-slate-700 px-3 min-h-[38px] text-xs font-semibold text-slate-200 transition">全部</button>
+          <button type="button" data-filter="不可派飛" class="ctrl-filter-btn shrink-0 rounded-xl border border-slate-700 px-3 min-h-[38px] text-xs font-semibold text-slate-300 transition">不可派飛</button>
+          <button type="button" data-filter="管制派飛" class="ctrl-filter-btn shrink-0 rounded-xl border border-slate-700 px-3 min-h-[38px] text-xs font-semibold text-slate-300 transition">管制派飛</button>
+        </div>
+        <button id="toggleAddCtrlFormBtn" type="button" class="shrink-0 inline-flex items-center gap-1 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-600 px-3 min-h-[38px] text-xs font-semibold text-sky-300">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>補登</span>
+        </button>
+      </div>
+
+      <!-- Quick Add Form -->
+      <div id="addCtrlFormWrap" class="hidden px-4 py-3 border-b border-slate-800 bg-slate-950/80 space-y-2.5 shrink-0">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">機號</label>
+            <input id="newCtrlTail" type="text" inputmode="numeric" placeholder="如 1129" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">管制類別</label>
+            <select id="newCtrlCategory" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-amber-500">
+              <option value="不可派飛">不可派飛</option>
+              <option value="管制派飛">管制派飛</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">細項分組（選填）</label>
+          <input id="newCtrlGroup" type="text" placeholder="如 待試滑/試飛、待飛安解管、CR構改" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">管制不派飛原因</label>
+          <input id="newCtrlReason" type="text" placeholder="輸入具體原因與解管條件" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancelAddCtrlBtn" type="button" class="rounded-xl border border-slate-700 px-3.5 min-h-[40px] text-xs font-semibold text-slate-300">取消</button>
+          <button id="saveNewCtrlBtn" type="button" class="rounded-xl bg-amber-600 active:bg-amber-500 px-4 min-h-[40px] text-xs font-bold text-white">儲存並自動存檔</button>
+        </div>
+      </div>
+
+      <!-- Scrollable List -->
+      <div id="ctrlModalBody" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet Drawer 2: Import Daily Report & Auto-Save / Backup -->
+  <div id="importDrawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end justify-center">
+    <div class="drawer-sheet w-full max-w-3xl max-h-[90vh] flex flex-col rounded-t-3xl bg-slate-900 border-t border-emerald-500/45 shadow-2xl overflow-hidden">
+      <!-- Handle Bar -->
+      <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+        <div class="h-1.5 w-12 rounded-full bg-slate-700"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
+            <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">匯入新日報與存檔管理</h3>
+            <p class="text-[11px] text-slate-400">解析後自動寫入本機存檔，關閉網頁不遺失</p>
+          </div>
+        </div>
+        <button id="closeImportDrawerBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-slate-300 active:bg-slate-700" aria-label="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 overflow-y-auto space-y-4 flex-1">
+        <div class="space-y-2">
+          <label for="importText" class="block text-xs font-semibold text-slate-200">貼上每日管制現況原文</label>
+          <textarea id="importText" rows="6" class="w-full rounded-2xl bg-slate-950 border border-slate-700 p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500" placeholder="例如：&#10;115.11.27日現有65架，妥善50架，可飛46架，妥善率76.92%&#10;不可派飛3架：1129(待試滑/試飛)、1120(待飛安解管)、1107(待飛安解管及試滑後飛試)&#10;管制派飛1架：1111(限本場試飛)"></textarea>
+
+          <!-- Auto Download JSON Backup Toggle -->
+          <label class="flex items-center justify-between gap-3 rounded-xl bg-slate-950/80 border border-slate-800 px-3.5 py-2.5 min-h-[44px] cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-200">解析後同步下載 JSON 備份檔</div>
+              <div class="text-[11px] text-slate-400">雙重保險：除自動存入手機瀏覽器外，同時留存檔案</div>
+            </div>
+            <input id="autoDownloadToggle" type="checkbox" class="h-5 w-5 rounded accent-emerald-500 shrink-0" />
+          </label>
+
+          <!-- Primary Actions -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="fillSampleBtn" type="button" class="rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 min-h-[44px] text-xs font-semibold text-slate-200">帶入範例測試</button>
+            <button id="confirmImportBtn" type="button" class="rounded-xl bg-emerald-600 active:bg-emerald-500 min-h-[44px] text-xs font-bold text-white shadow-lg shadow-emerald-950/40">解析並自動存檔</button>
+          </div>
+        </div>
+
+        <!-- Backup & Restore Section -->
+        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+          <div class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>備份與跨裝置還原</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="exportJsonBtn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 min-h-[44px] text-xs font-semibold text-sky-300">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>匯出 JSON 備份</span>
+            </button>
+            <label class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-700 min-h-[44px] text-xs font-semibold text-amber-300 cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span>還原 JSON 備份</span>
+              <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="copyBackupCodeBtn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-950 active:bg-slate-800 border border-slate-700 min-h-[44px] text-xs font-medium text-slate-300">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>複製備份文字</span>
+            </button>
+            <button id="resetStorageBtn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-rose-950/40 active:bg-rose-900/50 border border-rose-500/35 min-h-[44px] text-xs font-semibold text-rose-300">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>重設基準資料</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_RATE = 73.00;
+    const STORAGE_KEY = "AJT_SPARK_GHPAGES_REPORTS_V1";
+    const LEGACY_KEYS = ["AJT_SPARK_REPORTS_1126_V2", "AJT_SPARK_REPORTS_1126_V1"];
+    const META_KEY = "AJT_SPARK_GHPAGES_META_V1";
+
+    // Grounded baseline dataset (115.11.25 - 115.11.26)
+    const initialReports = [
+      {
+        date: "115.11.25",
+        shortDate: "11/25",
+        total: 65,
+        serviceable: 48,
+        flyable: 43,
+        rate: 73.85,
+        ctrlCount: 5,
+        nmcsCount: 10,
+        fieldCount: 3,
+        inspCount: 2,
+        depotCount: 2,
+        nmcsItemsTotal: 211,
+        nmcsQtyTotal: 269,
+        gsFlyable: ["1105","1106","1109","1126","1127","1128","1136","1145","1146","1147","1148","1149","1150","1151","1152","1153","1155","1156","1157","1159","1160","1161","1162","1163","1164","1165","1166"],
+        ttFlyable: ["1103","1104","1110","1114","1115","1116","1117","1118","1119","1121","1122","1123","1131","1132","1133","1134"],
+        ctrlItems: [
+          { tail: "1111", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑（試滑合格後轉可直接派飛）" },
+          { tail: "1158", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑（試滑合格後轉可直接派飛）" },
+          { tail: "1129", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑/試飛" },
+          { tail: "1120", category: "不可派飛", group: "待飛安解管/飛試", reason: "待飛安解管" },
+          { tail: "1107", category: "不可派飛", group: "待飛安解管/飛試", reason: "待飛安解管及試滑後飛試" }
+        ],
+        repairs: [
+          { tail: "1113", type: "非計畫場修", days: 24, desc: "11/2後座HRD閃爍，線束品質瑕疵重換到貨，11/25派員至岡山賡續更換，預劃11/26完成線頭更換", est: "11/26" },
+          { tail: "1154", type: "非計畫場修", days: 5, desc: "故障碼1002.1已換14號繼電器盒待試大車；另起落架放下前座HUD消失，公司11/25-26派員協修查線中", est: "11/26" },
+          { tail: "1139", type: "非計畫場修", days: 1, desc: "公用系液壓油箱(序號0019)餘油管持續滴油超限，11/25拆蒙皮管路，預劃11/26更換油箱", est: "11/26" },
+          { tail: "1125", type: "週檢", days: 10, desc: "200 HRPE (機身鐘點600 HR)，累計進度 80%；待前座前置控制面板*1，執行APU濾網K表改正", est: "11/30" },
+          { tail: "1140", type: "週檢", days: 9, desc: "400 HRPE (機身鐘點400 HR)，累計進度 56%；飛操系動態檢試及阻支撐油管拆裝", est: "12/03" },
+          { tail: "1102", type: "廠修", days: 16, desc: "依據空軍飛訓部115年8月5日115飛合-1-174號備忘錄辦理(返廠構改)", est: "依令" },
+          { tail: "1101", type: "廠修", days: 16, desc: "依據空軍飛訓部115年8月5日115飛合-1-174號備忘錄辦理(返廠構改)", est: "依令" }
+        ],
+        nmcsDetails: [
+          { tail: "1143", base: "岡山", items: 7, qty: 10, note: "收斂至7項(含彈射座椅前後)", parts: ["液氧變換器(1660005678852)*1","MK12J彈射座椅組合件(前)(1680YET076539)*1","MK12J彈射座椅組合件(後)(1680YET076538)*1","20KVA變頻發電機(6115YETP33159)*2","三片式煞車盤(1630YETP73333)*2","前座前置控制面板(1290YETP33163)*1","彩色多功能顯示器CMFD(1260YETP33157)*2","HUD影像顯示器HRD(6610YETP33154)*1"] },
+          { tail: "1144", base: "岡山", items: 20, qty: 28, note: "缺CMFD*6、發電機*2、煞車盤*2", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","緊急氧氣瓶(8120YET073449)*2","液氧變換器(1660005678852)*1","飛控電腦(6615YETP33173)*1","抬頭顯示器HUD(6610YETP33156)*1"] },
+          { tail: "1137", base: "臺東", items: 20, qty: 25, note: "缺渦輪發動機*2、煞車盤*2", parts: ["20kVA發電機(6115YETP33159)*2","緊急氧氣瓶(8120YET073449)*2","三片式煞車盤(1630YETP73333)*2","渦輪發動機(2840YETP33162)*2","抬頭顯示器HUD(6610YETP33156)*1","前座前置控制面板UFCP(1290YETP33163)*1"] },
+          { tail: "1124", base: "岡山", items: 21, qty: 29, note: "缺CMFD*6、發電機*2、煞車盤*2", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","主動式駕駛桿ACSA(2995YETP33353)*2","液氧變換器(1660005678852)*1","渦輪發動機(2840YETP33162)*1"] },
+          { tail: "1112", base: "岡山", items: 36, qty: 46, note: "新增起落架減震支柱4項", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","前/左/右起落架減震支柱*3","左主起落架阻力支撐(1620YETP33605)*1","飛控電腦(6615YETP33173)*1"] },
+          { tail: "1142", base: "臺東", items: 41, qty: 45, note: "全機隊待件項次最高(41項)", parts: ["20kVA發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*3","水平尾致動器(1650YETP33168)*2","三片式煞車盤(1630YETP73333)*1","渦輪發動機(2840YETP33162)*1","飛控電腦(6615YETP33173)*1"] },
+          { tail: "1135", base: "岡山", items: 32, qty: 42, note: "含數位煞車防滑控制盒(DBCU)*1", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","數位煞車防滑控制盒(1630YETP22799)*1","液氧變換器(1660005678852)*1","發動機控制器(2995YETP35280)*2","緊急氧氣瓶(8120YET073449)*2"] },
+          { tail: "1108", base: "臺東", items: 24, qty: 31, note: "缺發電機*2、CMFD*5、煞車盤*2", parts: ["20kVA發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*5","三片式煞車盤(1630YETP73333)*2","緊急氧氣瓶(8120YET073449)*2","液氧變換器(1660005678852)*1"] },
+          { tail: "1141", base: "岡山", items: 5, qty: 6, note: "僅5項待件", parts: ["20KVA變頻發電機(6115YETP33159)*2","三片式煞車盤(1630YETP73333)*1","前右油門手柄(2915YETP34443)*1","發動機控制器(2995YETP35280)*1","液氧變換器(1660005678852)*1"] },
+          { tail: "1138", base: "臺東", items: 4, qty: 5, note: "僅4項待件", parts: ["20kVA發電機(6115YETP33159)*2","抬頭顯示器HUD(6610YETP33156)*1","緊急控制盒組合件(5930YETP33941)*1","油門關斷機構控制組合件(2915YETP35000)*1"] }
+        ],
+        topParts: [
+          { name: "20KVA變頻發電機", code: "6115YETP33159", qty: 20, planes: 10 },
+          { name: "三片式煞車盤", code: "1630YETP73333", qty: 14, planes: 8 },
+          { name: "液氧變換器", code: "1660005678852", qty: 8, planes: 8 },
+          { name: "前座前置控制面板 UFCP", code: "1290YETP33163", qty: 8, planes: 8 },
+          { name: "抬頭顯示器 HUD", code: "6610YETP33156", qty: 8, planes: 8 },
+          { name: "彩色多功能顯示器 CMFD", code: "1260YETP33157", qty: 34, planes: 7 },
+          { name: "發動機控制器", code: "2995YETP35280", qty: 7, planes: 6 },
+          { name: "戰術導航儀收發機", code: "5826013868807", qty: 6, planes: 6 },
+          { name: "油門關斷機構", code: "2915YETP35000", qty: 6, planes: 6 },
+          { name: "U/VHF超極高頻無線電機", code: "5820YETP33184", qty: 6, planes: 6 }
+        ],
+        forecast: [
+          { day: "D+1 (11/26)", count: 3, tails: "1113 (線頭更換)、1154 (大車/查線)、1139 (更換液壓油箱)", rate: 78.46 },
+          { day: "D+2 (11/27)", count: 2, tails: "1111, 1158 (試滑合格轉直接派飛)；1129 (試滑/試飛)", rate: 78.46 },
+          { day: "D+3 (11/30)", count: 1, tails: "1125 (200 HRPE 週檢如期出站)", rate: 80.00 }
+        ],
+        bottleneck: "今日妥善率 73.85% 穩健達標！要徑重點緊盯 11/26 三架場修機（1113[已修24天]、1154、1139）完工以推升妥善率至 78.46%；並催交 1125 週檢所需前座前置控制面板*1及全機隊 10 架待件機均缺之 20KVA 發電機(共缺20具)。"
+      },
+      {
+        date: "115.11.26",
+        shortDate: "11/26",
+        total: 65,
+        serviceable: 48,
+        flyable: 43,
+        rate: 73.85,
+        ctrlCount: 5,
+        nmcsCount: 10,
+        fieldCount: 3,
+        inspCount: 2,
+        depotCount: 2,
+        nmcsItemsTotal: 208,
+        nmcsQtyTotal: 266,
+        gsFlyable: ["1105","1106","1109","1126","1127","1128","1136","1145","1146","1147","1148","1149","1150","1151","1152","1153","1155","1156","1157","1159","1160","1161","1162","1163","1164","1165","1166"],
+        ttFlyable: ["1103","1104","1110","1114","1115","1116","1117","1118","1119","1121","1122","1123","1131","1132","1133","1134"],
+        ctrlItems: [
+          { tail: "1111", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑（預劃 11/28 試滑合格轉直接派飛）" },
+          { tail: "1158", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑（預劃 11/28 試滑合格轉直接派飛）" },
+          { tail: "1129", category: "不可派飛", group: "待試滑/試飛", reason: "待試滑/試飛" },
+          { tail: "1120", category: "不可派飛", group: "待飛安解管/飛試", reason: "待飛安解管" },
+          { tail: "1107", category: "不可派飛", group: "待飛安解管/飛試", reason: "待飛安解管及試滑後飛試" }
+        ],
+        repairs: [
+          { tail: "1113", type: "非計畫場修", days: 25, desc: "11/2後座HRD閃爍，11/26執行線頭更換妥，待各專業復原後通電檢試", est: "11/27" },
+          { tail: "1154", type: "非計畫場修", days: 6, desc: "故障碼1002.1換14號繼電器盒待試大車；另起落架放下前座HUD消失，公司11/25-26派員協修已返廠研議", est: "待研議" },
+          { tail: "1139", type: "非計畫場修", days: 2, desc: "公用系液壓油箱餘油管漏油，11/26執行油箱更換作業，預劃11/27蒙皮復原及通壓檢試", est: "11/27" },
+          { tail: "1125", type: "週檢", days: 11, desc: "200 HRPE (機身鐘點600 HR)，累計進度 90%；待前座前置控制面板*1，11/27復原APU及試車", est: "11/30" },
+          { tail: "1140", type: "週檢", days: 10, desc: "400 HRPE (機身鐘點400 HR)，累計進度 64%；待20kVA發電機*2，11/27起落架動態及液壓水汙染檢查", est: "12/03" },
+          { tail: "1102", type: "廠修", days: 17, desc: "依據空軍飛訓部115年8月5日115飛合-1-174號備忘錄辦理(返廠構改)", est: "依令" },
+          { tail: "1101", type: "廠修", days: 17, desc: "依據空軍飛訓部115年8月5日115飛合-1-174號備忘錄辦理(返廠構改)", est: "依令" }
+        ],
+        nmcsDetails: [
+          { tail: "1143", base: "岡山", items: 7, qty: 10, note: "收斂至7項", parts: ["液氧變換器(1660005678852)*1","MK12J彈射座椅組合件(前)(1680YET076539)*1","MK12J彈射座椅組合件(後)(1680YET076538)*1","20KVA變頻發電機(6115YETP33159)*2","三片式煞車盤(1630YETP73333)*2","前座前置控制面板(1290YETP33163)*1","彩色多功能顯示器CMFD(1260YETP33157)*2","HUD影像顯示器HRD(6610YETP33154)*1"] },
+          { tail: "1144", base: "岡山", items: 20, qty: 28, note: "缺CMFD*6、發電機*2、煞車盤*2", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","緊急氧氣瓶(8120YET073449)*2","液氧變換器(1660005678852)*1","飛控電腦(6615YETP33173)*1","抬頭顯示器HUD(6610YETP33156)*1"] },
+          { tail: "1137", base: "臺東", items: 19, qty: 24, note: "減1項(1.8KVA變流器)，缺渦輪發動機*2", parts: ["20kVA發電機(6115YETP33159)*2","緊急氧氣瓶(8120YET073449)*2","三片式煞車盤(1630YETP73333)*2","渦輪發動機(2840YETP33162)*2","抬頭顯示器HUD(6610YETP33156)*1","前座前置控制面板UFCP(1290YETP33163)*1"] },
+          { tail: "1124", base: "岡山", items: 20, qty: 28, note: "減1項(6336蒙皮)", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","主動式駕駛桿ACSA(2995YETP33353)*2","液氧變換器(1660005678852)*1","渦輪發動機(2840YETP33162)*1"] },
+          { tail: "1112", base: "岡山", items: 34, qty: 44, note: "減2項(6312蒙皮/鼻輪轉向控制瓣)", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","三片式煞車盤(1630YETP73333)*2","前/左/右起落架減震支柱*3","左主起落架阻力支撐(1620YETP33605)*1","飛控電腦(6615YETP33173)*1"] },
+          { tail: "1142", base: "臺東", items: 40, qty: 44, note: "減1項(1.8KVA變流器)", parts: ["20kVA發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*3","水平尾致動器(1650YETP33168)*2","三片式煞車盤(1630YETP73333)*1","渦輪發動機(2840YETP33162)*1","飛控電腦(6615YETP33173)*1"] },
+          { tail: "1135", base: "岡山", items: 33, qty: 43, note: "增1項(液壓壓力傳送器)，含DBCU*1", parts: ["20KVA變頻發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*6","數位煞車防滑控制盒(1630YETP22799)*1","液壓壓力傳送器(6695YETP33357)*1","液氧變換器(1660005678852)*1","發動機控制器(2995YETP35280)*2"] },
+          { tail: "1108", base: "臺東", items: 24, qty: 31, note: "缺發電機*2、CMFD*5、煞車盤*2", parts: ["20kVA發電機(6115YETP33159)*2","彩色多功能顯示器CMFD(1260YETP33157)*5","三片式煞車盤(1630YETP73333)*2","緊急氧氣瓶(8120YET073449)*2","液氧變換器(1660005678852)*1"] },
+          { tail: "1141", base: "岡山", items: 6, qty: 7, note: "增1項(U/VHF無線電機)", parts: ["20KVA變頻發電機(6115YETP33159)*2","三片式煞車盤(1630YETP73333)*1","前右油門手柄(2915YETP34443)*1","發動機控制器(2995YETP35280)*1","液氧變換器(1660005678852)*1","超極高頻無線電機(5820YETP33184)*1"] },
+          { tail: "1138", base: "臺東", items: 4, qty: 5, note: "僅4項待件", parts: ["20kVA發電機(6115YETP33159)*2","抬頭顯示器HUD(6610YETP33156)*1","緊急控制盒組合件(5930YETP33941)*1","油門關斷機構控制組合件(2915YETP35000)*1"] }
+        ],
+        topParts: [
+          { name: "20KVA變頻發電機", code: "6115YETP33159", qty: 20, planes: 10 },
+          { name: "三片式煞車盤", code: "1630YETP73333", qty: 14, planes: 8 },
+          { name: "液氧變換器", code: "1660005678852", qty: 8, planes: 8 },
+          { name: "前座前置控制面板 UFCP", code: "1290YETP33163", qty: 8, planes: 8 },
+          { name: "抬頭顯示器 HUD", code: "6610YETP33156", qty: 8, planes: 8 },
+          { name: "彩色多功能顯示器 CMFD", code: "1260YETP33157", qty: 34, planes: 7 },
+          { name: "U/VHF超極高頻無線電機", code: "5820YETP33184", qty: 7, planes: 7 },
+          { name: "發動機控制器", code: "2995YETP35280", qty: 7, planes: 6 },
+          { name: "戰術導航儀收發機", code: "5826013868807", qty: 6, planes: 6 },
+          { name: "油門關斷機構", code: "2915YETP35000", qty: 6, planes: 6 }
+        ],
+        forecast: [
+          { day: "D+1 (11/27)", count: 2, tails: "1113 (通電檢試妥)、1139 (蒙皮復原及通壓檢試)", rate: 76.92 },
+          { day: "D+2 (11/28)", count: 2, tails: "1111, 1158 (試滑合格轉入直接派飛)", rate: 76.92 },
+          { day: "D+3 (11/30)", count: 1, tails: "1125 (200 HRPE 週檢如期出站)", rate: 78.46 }
+        ],
+        bottleneck: "今日妥善率維持 73.85% 達標！場修逾 5 天警戒增至 2 架（1113 已修 25 天、1154 已修 6 天），全力督催 11/27 1113 通電檢試與 1139 通壓檢試完工出站；並緊盯 1125 週檢前座控制面板與全機隊 10 架待件機均缺之 20KVA 發電機(20具)。"
+      }
+    ];
+
+    let storageAvailable = false;
+    let reports = [];
+    let currentIndex = 0;
+    let charts = { trend: null, dist: null, topParts: null, nmcsTrend: null };
+    let currentCtrlFilter = "ALL";
+    let highlightedTail = null;
+    let meta = { lastSaved: "", autoDownload: false };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function checkStorageAvailable() {
+      try {
+        const testKey = "__ajt_storage_test__";
+        localStorage.setItem(testKey, "1");
+        const ok = localStorage.getItem(testKey) === "1";
+        localStorage.removeItem(testKey);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function parseCtrlItemsFromString(text, defaultCategory, defaultGroup) {
+      if (!text || text.trim() === "無") return [];
+      const items = [];
+      const regex = /(11\d{2})\s*(?:[\(（]([^\)）]+)[\)）])?/g;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        items.push({
+          tail: match[1],
+          category: defaultCategory,
+          group: defaultGroup,
+          reason: match[2] ? match[2].trim() : "依管制清單列管（未註明細項原因）"
+        });
+      }
+      return items;
+    }
+
+    function getNormalizedCtrlItems(report) {
+      if (Array.isArray(report.ctrlItems) && report.ctrlItems.length > 0) {
+        return report.ctrlItems;
+      }
+      const derived = [];
+      if (Array.isArray(report.ctrlDetails)) {
+        report.ctrlDetails.forEach(c => {
+          const isCtrlFly = /管制派飛/.test(c.group);
+          const category = isCtrlFly ? "管制派飛" : "不可派飛";
+          const cleanGroup = c.group
+            .replace(/^不可派飛\s*[-－—:：]?\s*/, "")
+            .replace(/^管制派飛\s*[-－—:：]?\s*/, "")
+            .replace(/\s*[\(（]\d+\s*架[\)）]\s*$/, "")
+            .trim() || category;
+          derived.push(...parseCtrlItemsFromString(c.tails, category, cleanGroup));
+        });
+      }
+      return derived;
+    }
+
+    function rebuildCtrlDetailsFromItems(items) {
+      const grouped = new Map();
+      items.forEach(item => {
+        const key = `${item.category}__${item.group || item.category}`;
+        if (!grouped.has(key)) {
+          grouped.set(key, { category: item.category, group: item.group || item.category, list: [] });
+        }
+        grouped.get(key).list.push(item);
+      });
+      const details = [];
+      grouped.forEach(val => {
+        const title = val.group === val.category
+          ? `${val.category} (${val.list.length}架)`
+          : `${val.category} - ${val.group} (${val.list.length}架)`;
+        details.push({ group: title, category: val.category, subGroup: val.group, items: val.list });
+      });
+      return details;
+    }
+
+    function loadData() {
+      storageAvailable = checkStorageAvailable();
+      if (!storageAvailable) {
+        document.getElementById("storageWarnBanner").classList.remove("hidden");
+      }
+
+      if (storageAvailable) {
+        try {
+          const rawMeta = localStorage.getItem(META_KEY);
+          if (rawMeta) meta = { ...meta, ...JSON.parse(rawMeta) };
+        } catch (e) {}
+
+        try {
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const k of LEGACY_KEYS) {
+              raw = localStorage.getItem(k);
+              if (raw) break;
+            }
+          }
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              reports = parsed.map(r => ({ ...r, ctrlItems: getNormalizedCtrlItems(r) }));
+              currentIndex = reports.length - 1;
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      reports = JSON.parse(JSON.stringify(initialReports));
+      currentIndex = reports.length - 1;
+    }
+
+    function updateSaveStatusUI(ok) {
+      const dot = document.getElementById("saveStatusDot");
+      const text = document.getElementById("saveStatusText");
+      if (!storageAvailable || !ok) {
+        dot.className = "h-2 w-2 rounded-full bg-rose-400 shrink-0";
+        text.textContent = "本機存檔受限・請改用 JSON 備份";
+        return;
+      }
+      dot.className = "h-2 w-2 rounded-full bg-emerald-400 shrink-0";
+      const timePart = meta.lastSaved ? `・${meta.lastSaved}` : "";
+      text.textContent = `已自動存檔 (${reports.length}日${timePart})`;
+    }
+
+    function saveData() {
+      meta.lastSaved = nowTimeStr();
+      if (!storageAvailable) {
+        updateSaveStatusUI(false);
+        return false;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+        localStorage.setItem(META_KEY, JSON.stringify(meta));
+        updateSaveStatusUI(true);
+        return true;
+      } catch (e) {
+        storageAvailable = false;
+        document.getElementById("storageWarnBanner").classList.remove("hidden");
+        updateSaveStatusUI(false);
+        return false;
+      }
+    }
+
+    function triggerJsonDownload(prefix = "AJT_Spark_Backup") {
+      try {
+        const latest = reports[reports.length - 1]?.date || "data";
+        const blob = new Blob([JSON.stringify(reports, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${prefix}_${latest}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      }, 3000);
+    }
+
+    function switchTab(targetTab) {
+      document.querySelectorAll(".bottom-tab").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === targetTab);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      const panel = document.getElementById(`tab-${targetTab}`);
+      if (panel) panel.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function populateDateSelect() {
+      const sel = document.getElementById("dateSelect");
+      sel.innerHTML = "";
+      reports.forEach((r, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        const flag = r.rate < TARGET_RATE ? " ⚠️" : "";
+        opt.textContent = `${r.date}（妥善率 ${r.rate.toFixed(2)}%${flag}）`;
+        if (idx === currentIndex) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Drawer Helpers
+    function openDrawer(id) {
+      const el = document.getElementById(id);
+      el.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDrawer(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openCtrlModal(filterCategory = "ALL", focusTail = null) {
+      currentCtrlFilter = filterCategory || "ALL";
+      highlightedTail = focusTail;
+      document.getElementById("addCtrlFormWrap").classList.add("hidden");
+      renderCtrlModal();
+      openDrawer("ctrlDrawer");
+
+      if (focusTail) {
+        setTimeout(() => {
+          const card = document.querySelector(`[data-ctrl-tail="${focusTail}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("highlight-pulse");
+          }
+        }, 280);
+      }
+    }
+
+    function renderCtrlModal() {
+      const r = reports[currentIndex];
+      const items = getNormalizedCtrlItems(r);
+      const nonFlyCount = items.filter(x => x.category === "不可派飛").length;
+      const ctrlFlyCount = items.filter(x => x.category === "管制派飛").length;
+
+      document.getElementById("ctrlModalDateBadge").textContent = r.date;
+      document.getElementById("ctrlModalSummary").textContent =
+        `報表 ${r.ctrlCount} 架（明細 ${items.length} 架：不可派飛 ${nonFlyCount} ｜ 管制派飛 ${ctrlFlyCount}）`;
+
+      document.querySelectorAll("#ctrlModalFilters .ctrl-filter-btn").forEach(btn => {
+        const f = btn.getAttribute("data-filter");
+        btn.classList.toggle("active", f === currentCtrlFilter);
+        if (f === "ALL") btn.textContent = `全部 (${items.length})`;
+        if (f === "不可派飛") btn.textContent = `不可派飛 (${nonFlyCount})`;
+        if (f === "管制派飛") btn.textContent = `管制派飛 (${ctrlFlyCount})`;
+      });
+
+      const filtered = currentCtrlFilter === "ALL"
+        ? items
+        : items.filter(x => x.category === currentCtrlFilter);
+
+      const body = document.getElementById("ctrlModalBody");
+
+      if (items.length === 0) {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-950/75 border border-dashed border-slate-700 p-5 text-center space-y-2">
+            <div class="text-sm font-bold text-amber-300">尚無單機機號明細（報表計 ${r.ctrlCount} 架）</div>
+            <p class="text-xs text-slate-400 leading-relaxed">點選右上方「+ 補登」即可輸入每架機號與管制不派飛原因，儲存後自動記錄。</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        body.innerHTML = `<div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-6 text-center text-xs text-slate-400">「${escapeHtml(currentCtrlFilter)}」目前為 0 架。</div>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(item => {
+        const realIdx = items.indexOf(item);
+        const isNonFly = item.category === "不可派飛";
+        const isFocused = highlightedTail && highlightedTail === item.tail;
+        const badgeClass = isNonFly
+          ? "bg-rose-500/15 border-rose-500/40 text-rose-300"
+          : "bg-amber-500/15 border-amber-500/40 text-amber-300";
+
+        return `
+          <div data-ctrl-tail="${escapeHtml(item.tail)}" class="rounded-2xl bg-slate-950/85 border ${isFocused ? "border-amber-400 bg-amber-950/20" : "border-slate-800"} p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="tail-chip rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 text-center min-w-[66px]">
+                  <div class="text-[10px] text-slate-400 leading-none">機號</div>
+                  <div class="text-lg font-extrabold text-white leading-tight mt-0.5">${escapeHtml(item.tail)}</div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="rounded-md border px-2 py-0.5 text-[11px] font-bold ${badgeClass}">${escapeHtml(item.category)}</span>
+                  ${item.group && item.group !== item.category ? `<span class="rounded-md bg-slate-800 border border-slate-700 px-2 py-0.5 text-[11px] text-sky-300">${escapeHtml(item.group)}</span>` : ""}
+                </div>
+              </div>
+              <button type="button" data-delete-ctrl="${realIdx}" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400 active:text-rose-300 active:border-rose-500/40" aria-label="移除 ${escapeHtml(item.tail)}">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800/80 px-3 py-2 text-xs text-slate-100 leading-relaxed">
+              <span class="text-slate-400 font-medium">管制／不派飛原因：</span>${escapeHtml(item.reason)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      body.querySelectorAll("[data-delete-ctrl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-delete-ctrl"), 10);
+          const cur = reports[currentIndex];
+          const list = getNormalizedCtrlItems(cur);
+          const removed = list.splice(idx, 1)[0];
+          cur.ctrlItems = list;
+          saveData();
+          renderAll();
+          renderCtrlModal();
+          showToast(`已移除 ${removed.tail} 管制明細`);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCtrlQuickList(r) {
+      const items = getNormalizedCtrlItems(r);
+      const wrap = document.getElementById("ctrlQuickList");
+
+      if (items.length === 0) {
+        wrap.innerHTML = `
+          <button type="button" id="emptyCtrlTapBtn" class="w-full text-left rounded-xl bg-slate-900/80 border border-dashed border-amber-500/40 p-3 text-xs text-slate-300">
+            <div class="font-semibold text-amber-300 mb-0.5">報表列計 ${r.ctrlCount} 架（尚未附單機原因）</div>
+            <div class="text-slate-400">點此立即補登機號與管制不派飛原因 →</div>
+          </button>
+        `;
+        document.getElementById("emptyCtrlTapBtn").addEventListener("click", () => openCtrlModal("ALL"));
+        return;
+      }
+
+      const grouped = rebuildCtrlDetailsFromItems(items);
+      wrap.innerHTML = grouped.map(g => `
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-300">${escapeHtml(g.group)}</span>
+            <button type="button" data-open-cat="${escapeHtml(g.category)}" class="text-[11px] font-semibold text-sky-400">展開原因 ▸</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${g.items.map(item => `
+              <button type="button" data-chip-tail="${escapeHtml(item.tail)}" data-chip-cat="${escapeHtml(item.category)}" class="tail-chip inline-flex items-center gap-1 rounded-xl bg-amber-500/12 active:bg-amber-500/30 border border-amber-500/35 px-2.5 py-1.5 min-h-[36px] text-xs font-bold text-amber-200 transition">
+                <span>${escapeHtml(item.tail)}</span>
+                <span class="text-[11px] font-normal text-slate-300 max-w-[140px] truncate">${escapeHtml(item.reason)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("[data-open-cat]").forEach(btn => {
+        btn.addEventListener("click", () => openCtrlModal(btn.getAttribute("data-open-cat")));
+      });
+      wrap.querySelectorAll("[data-chip-tail]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openCtrlModal(btn.getAttribute("data-chip-cat"), btn.getAttribute("data-chip-tail"));
+        });
+      });
+    }
+
+    function handleDistSelection(index) {
+      if (index === 0) {
+        const el = document.getElementById("baseAllocationSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (index === 1) {
+        openCtrlModal("ALL");
+      } else if (index === 2) {
+        switchTab("parts");
+      } else if (index === 3 || index === 4 || index === 5) {
+        document.getElementById("onlyOver5Toggle").checked = false;
+        renderRepairs();
+        switchTab("repairs");
+      }
+    }
+
+    function renderAll() {
+      const r = reports[currentIndex];
+      const over5List = r.repairs.filter(item => item.type === "非計畫場修" && item.days > 5);
+      const unserviceable = r.total - r.serviceable;
+      const diff = (r.rate - TARGET_RATE).toFixed(2);
+      const isPass = r.rate >= TARGET_RATE;
+
+      // KPIs
+      document.getElementById("kpiTotal").textContent = r.total;
+      document.getElementById("kpiBaseSplit").textContent = `岡山 ${r.gsFlyable.length} ｜ 臺東 ${r.ttFlyable.length} 可飛`;
+      document.getElementById("kpiRate").textContent = `${r.rate.toFixed(2)}%`;
+      document.getElementById("kpiRate").className = `text-2xl font-extrabold tracking-tight ${isPass ? "text-emerald-400" : "text-rose-400"}`;
+
+      const badge = document.getElementById("kpiTargetBadge");
+      badge.textContent = isPass ? `達標 (+${diff}%)` : `低於目標 (${diff}%)`;
+      badge.className = `mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${
+        isPass ? "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300" : "bg-rose-500/15 border border-rose-500/40 text-rose-300"
+      }`;
+
+      document.getElementById("kpiServiceable").textContent = `妥善 ${r.serviceable} 架 / 不妥善 ${unserviceable} 架`;
+      document.getElementById("kpiFlyable").textContent = r.flyable;
+      document.getElementById("kpiCtrlBtnText").textContent = `管制與不可飛 ${r.ctrlCount} 架`;
+
+      document.getElementById("kpiOver5").textContent = over5List.length;
+      document.getElementById("kpiNmcs").textContent = r.nmcsCount;
+      document.getElementById("kpiOver5List").textContent = over5List.length
+        ? `警戒：${over5List.map(x => `${x.tail}(${x.days}天)`).join("、")}`
+        : "無逾 5 天場修警戒機";
+
+      // Nav badge for >5 days
+      const navBadge = document.getElementById("navOver5Badge");
+      if (over5List.length > 0) {
+        navBadge.textContent = over5List.length;
+        navBadge.classList.remove("hidden");
+        navBadge.classList.add("flex");
+      } else {
+        navBadge.classList.add("hidden");
+        navBadge.classList.remove("flex");
+      }
+
+      // Base tails
+      document.getElementById("gsCountBadge").textContent = `${r.gsFlyable.length} 架`;
+      document.getElementById("ttCountBadge").textContent = `${r.ttFlyable.length} 架`;
+      document.getElementById("gsTails").innerHTML = r.gsFlyable.map(t => `<span class="tail-chip rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 text-xs font-semibold text-emerald-200">${escapeHtml(t)}</span>`).join("");
+      document.getElementById("ttTails").innerHTML = r.ttFlyable.map(t => `<span class="tail-chip rounded-lg bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 text-xs font-semibold text-sky-200">${escapeHtml(t)}</span>`).join("");
+
+      // Tappable status buttons under doughnut chart
+      const distMeta = [
+        { label: "可直接派飛", count: r.flyable, dot: "bg-emerald-400", border: "border-emerald-500/30" },
+        { label: "管制與不可飛", count: r.ctrlCount, dot: "bg-amber-400", border: "border-amber-500/45 bg-amber-500/10" },
+        { label: "待件機", count: r.nmcsCount, dot: "bg-rose-500", border: "border-slate-800" },
+        { label: "非計畫場修", count: r.fieldCount, dot: "bg-orange-400", border: "border-slate-800" },
+        { label: "週檢機", count: r.inspCount, dot: "bg-blue-400", border: "border-slate-800" },
+        { label: "廠修機", count: r.depotCount, dot: "bg-violet-400", border: "border-slate-800" }
+      ];
+      const distWrap = document.getElementById("distQuickBtns");
+      distWrap.innerHTML = distMeta.map((d, idx) => `
+        <button type="button" data-dist-idx="${idx}" class="flex items-center justify-between rounded-xl bg-slate-900/90 active:bg-slate-800 border ${d.border} px-3 py-2 min-h-[42px] text-xs transition">
+          <span class="flex items-center gap-1.5 text-slate-200 font-medium truncate">
+            <span class="h-2.5 w-2.5 rounded-full ${d.dot} shrink-0"></span>
+            <span class="truncate">${d.label}</span>
+          </span>
+          <span class="font-bold text-white shrink-0 ml-1">${d.count}</span>
+        </button>
+      `).join("");
+      distWrap.querySelectorAll("[data-dist-idx]").forEach(btn => {
+        btn.addEventListener("click", () => handleDistSelection(parseInt(btn.getAttribute("data-dist-idx"), 10)));
+      });
+
+      renderCtrlQuickList(r);
+      renderRepairs();
+      renderNmcsSearch();
+      renderForecast();
+      renderCharts();
+    }
+
+    function renderRepairs() {
+      const r = reports[currentIndex];
+      const onlyOver5 = document.getElementById("onlyOver5Toggle").checked;
+      const list = onlyOver5 ? r.repairs.filter(x => x.type === "非計畫場修" && x.days > 5) : r.repairs;
+      const wrap = document.getElementById("repairCards");
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-6 text-center text-xs text-slate-400">目前條件下無符合之修護列管機。</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map(item => {
+        const isAlert = item.type === "非計畫場修" && item.days > 5;
+        return `
+          <div class="rounded-2xl border ${isAlert ? "bg-rose-950/30 border-rose-500/50" : "bg-slate-950/75 border-slate-800"} p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="tail-chip text-base font-extrabold text-white">${escapeHtml(item.tail)}</span>
+                <span class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-300">${escapeHtml(item.type)}</span>
+                ${isAlert ? `<span class="rounded-md bg-rose-500/20 border border-rose-500/45 px-2 py-0.5 text-[10px] font-bold text-rose-300">🚨 逾5天</span>` : ""}
+              </div>
+              <span class="text-xs font-bold ${isAlert ? "text-rose-300" : "text-slate-300"}">已修 ${item.days} 天</span>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(item.desc)}</p>
+            <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-800/70">
+              <span class="text-slate-400">預劃出站 / 備註</span>
+              <span class="font-bold text-sky-300">${escapeHtml(item.est)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNmcsSearch() {
+      const r = reports[currentIndex];
+      const q = document.getElementById("partSearchInput").value.trim().toUpperCase();
+      const cardsEl = document.getElementById("nmcsCards");
+      const summaryEl = document.getElementById("partSearchSummary");
+
+      const filtered = r.nmcsDetails.filter(d => {
+        if (!q) return true;
+        return d.tail.includes(q) || d.base.includes(q) || d.note.toUpperCase().includes(q) || d.parts.some(p => p.toUpperCase().includes(q));
+      });
+
+      if (q) {
+        summaryEl.textContent = filtered.length
+          ? `關鍵字「${q}」共命中 ${filtered.length} 架待件機`
+          : `關鍵字「${q}」於 ${r.date} 查無缺件列管`;
+      } else {
+        summaryEl.textContent = `顯示 ${r.date} 全數 ${r.nmcsDetails.length} 架待件機（${r.nmcsItemsTotal} 項次 / ${r.nmcsQtyTotal} 件）`;
+      }
+
+      if (!filtered.length) {
+        cardsEl.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">查無符合「${escapeHtml(q)}」的待件紀錄。</div>`;
+        return;
+      }
+
+      cardsEl.innerHTML = filtered.map(d => `
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="tail-chip text-base font-extrabold text-white">${escapeHtml(d.tail)}</span>
+              <span class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] text-slate-300">${escapeHtml(d.base)}</span>
+            </div>
+            <span class="rounded-full bg-amber-500/15 border border-amber-500/35 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">${d.items} 項 ${d.qty} 件</span>
+          </div>
+          ${d.note ? `<div class="text-[11px] font-medium text-rose-300">${escapeHtml(d.note)}</div>` : ""}
+          <ul class="space-y-1 text-xs text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+            ${d.parts.map(p => {
+              const hit = q && p.toUpperCase().includes(q);
+              return `<li class="${hit ? "text-amber-300 font-bold" : ""}">• ${escapeHtml(p)}</li>`;
+            }).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function renderForecast() {
+      const r = reports[currentIndex];
+      document.getElementById("forecastCards").innerHTML = r.forecast.map(f => {
+        const pass = f.rate >= TARGET_RATE;
+        return `
+          <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-sky-300">${escapeHtml(f.day)}</span>
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold ${pass ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}">推估 ${f.rate.toFixed(2)}%</span>
+            </div>
+            <div class="text-sm font-bold text-white">預計修妥 ${f.count} 架</div>
+            <div class="text-xs text-slate-300 leading-relaxed">${escapeHtml(f.tails)}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("bottleneckText").textContent = r.bottleneck;
+    }
+
+    function renderCharts() {
+      const r = reports[currentIndex];
+      const labels = reports.map(x => x.shortDate);
+
+      if (charts.trend) charts.trend.destroy();
+      charts.trend = new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "妥善率 (%)",
+              data: reports.map(x => x.rate),
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56, 189, 248, 0.14)",
+              borderWidth: 2.5,
+              tension: 0.25,
+              fill: true,
+              yAxisID: "y"
+            },
+            {
+              label: "目標 (73%)",
+              data: reports.map(() => TARGET_RATE),
+              borderColor: "#f43f5e",
+              borderDash: [5, 4],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              yAxisID: "y"
+            },
+            {
+              label: "可派飛架數",
+              data: reports.map(x => x.flyable),
+              borderColor: "#34d399",
+              borderWidth: 2,
+              tension: 0.25,
+              fill: false,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 }, boxWidth: 10 } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(51,65,85,0.35)" } },
+            y: { position: "left", min: 65, max: 85, ticks: { color: "#38bdf8", font: { size: 10 }, callback: v => v + "%" }, grid: { color: "rgba(51,65,85,0.35)" } },
+            y1: { position: "right", min: 20, max: 50, ticks: { color: "#34d399", font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      if (charts.dist) charts.dist.destroy();
+      const ctrlItemsNow = getNormalizedCtrlItems(r);
+      charts.dist = new Chart(document.getElementById("distChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["可直接派飛", "管制與不可飛", "待件機", "非計畫場修", "週檢機", "廠修機"],
+          datasets: [{
+            data: [r.flyable, r.ctrlCount, r.nmcsCount, r.fieldCount, r.inspCount, r.depotCount],
+            backgroundColor: ["#10b981", "#f59e0b", "#ef4444", "#f97316", "#3b82f6", "#8b5cf6"],
+            borderColor: "#0f172a",
+            borderWidth: 2,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "60%",
+          onClick: (_event, elements) => {
+            if (elements && elements.length > 0) handleDistSelection(elements[0].index);
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  if (ctx.dataIndex === 1 && ctrlItemsNow.length > 0) {
+                    return "機號：" + ctrlItemsNow.map(x => x.tail).join("、");
+                  }
+                  return "點擊查看明細";
+                }
+              }
+            }
+          }
+        }
+      });
+
+      if (charts.topParts) charts.topParts.destroy();
+      charts.topParts = new Chart(document.getElementById("topPartsChart"), {
+        type: "bar",
+        data: {
+          labels: r.topParts.map(p => p.name),
+          datasets: [
+            { label: "缺件總件數", data: r.topParts.map(p => p.qty), backgroundColor: "#f59e0b", borderRadius: 4 },
+            { label: "影響架數", data: r.topParts.map(p => p.planes), backgroundColor: "#38bdf8", borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(51,65,85,0.35)" } },
+            y: { ticks: { color: "#e2e8f0", font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      if (charts.nmcsTrend) charts.nmcsTrend.destroy();
+      charts.nmcsTrend = new Chart(document.getElementById("nmcsTrendChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "待件總項次", data: reports.map(x => x.nmcsItemsTotal), borderColor: "#fbbf24", backgroundColor: "rgba(251, 191, 36, 0.12)", borderWidth: 2, tension: 0.25, fill: true },
+            { label: "待件總件數", data: reports.map(x => x.nmcsQtyTotal), borderColor: "#fb7185", borderWidth: 2, tension: 0.25, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(51,65,85,0.35)" } },
+            y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(51,65,85,0.35)" } }
+          }
+        }
+      });
+    }
+
+    function extractCtrlItemsFromRaw(raw) {
+      const results = [];
+      const seen = new Set();
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      lines.forEach(line => {
+        if (!/(不可派飛|不可飛|管制派飛|管制不派飛|管制與不可飛|待試滑|待試飛|飛安解管|飛安管制|構改管制)/.test(line)) return;
+        if (!/11\d{2}/.test(line)) return;
+
+        const isCtrlFly = /管制派飛/.test(line) && !/不可派飛|不可飛/.test(line);
+        const category = isCtrlFly ? "管制派飛" : "不可派飛";
+
+        let group = category;
+        if (/待試滑|待試飛/.test(line)) group = "待試滑/試飛";
+        else if (/飛安/.test(line)) group = "飛安管制/解管";
+        else if (/構改|CR/i.test(line)) group = "CR構改/技術管制";
+
+        parseCtrlItemsFromString(line, category, group).forEach(item => {
+          if (!seen.has(item.tail)) {
+            seen.add(item.tail);
+            results.push(item);
+          }
+        });
+      });
+      return results;
+    }
+
+    function parseAndImportReport(raw) {
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        showToast("請先貼上日報文字或 JSON 備份");
+        return false;
+      }
+
+      // Support pasting JSON backup code directly into the textarea!
+      if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
+        try {
+          const restored = JSON.parse(trimmed);
+          if (Array.isArray(restored) && restored.length > 0 && restored[0].date) {
+            reports = restored.map(r => ({ ...r, ctrlItems: getNormalizedCtrlItems(r) }));
+            reports.sort((a, b) => a.date.localeCompare(b.date));
+            currentIndex = reports.length - 1;
+            saveData();
+            populateDateSelect();
+            renderAll();
+            showToast(`已從備份文字還原 ${reports.length} 日紀錄！`);
+            return true;
+          }
+        } catch (e) {}
+      }
+
+      const dateMatch = raw.match(/(\d{3}\.\d{2}\.\d{2})/);
+      const totalMatch = raw.match(/現有\s*(\d+)\s*架/);
+      const servMatch = raw.match(/妥善\s*(\d+)\s*架/);
+      const flyMatch = raw.match(/可飛\s*(\d+)\s*架/);
+      const rateMatch = raw.match(/妥善率\s*([\d.]+)\s*%/);
+
+      if (!dateMatch || !totalMatch || !servMatch || !flyMatch) {
+        showToast("無法辨識日期、現有、妥善或可飛架數，請檢查格式");
+        return false;
+      }
+
+      const dateStr = dateMatch[1];
+      const parts = dateStr.split(".");
+      const shortDate = `${parts[1]}/${parts[2]}`;
+      const total = parseInt(totalMatch[1], 10);
+      const serviceable = parseInt(servMatch[1], 10);
+      const flyable = parseInt(flyMatch[1], 10);
+      const rate = rateMatch ? parseFloat(rateMatch[1]) : parseFloat(((serviceable / total) * 100).toFixed(2));
+      const ctrlCount = Math.max(0, serviceable - flyable);
+      const base = reports[reports.length - 1];
+      const parsedCtrlItems = extractCtrlItemsFromRaw(raw);
+
+      let nmcsCount = base.nmcsCount;
+      let nmcsDetails = base.nmcsDetails;
+      let topParts = base.topParts;
+      let nmcsItemsTotal = base.nmcsItemsTotal;
+      let nmcsQtyTotal = base.nmcsQtyTotal;
+
+      const nmcsMatch = raw.match(/待件機\s*(\d+)\s*架/);
+      if (nmcsMatch) {
+        nmcsCount = parseInt(nmcsMatch[1], 10);
+        const tailBlocks = [...raw.matchAll(/(11\d{2})[，,]\s*(?:[^\n]*?)待件項次\s*(\d+)\s*項\s*(\d+)\s*件([\s\S]*?)(?=\n11\d{2}[，,]|\n週檢機|\n場修|$)/g)];
+        if (tailBlocks.length > 0) {
+          const parsedNmcs = [];
+          const partAgg = {};
+          let sumItems = 0;
+          let sumQty = 0;
+          tailBlocks.forEach(m => {
+            const tail = m[1];
+            const items = parseInt(m[2], 10);
+            const qty = parseInt(m[3], 10);
+            sumItems += items;
+            sumQty += qty;
+            const lines = m[4].split(/\r?\n/).map(s => s.trim()).filter(s => /^\d+/.test(s));
+            const partsList = [];
+            lines.forEach(line => {
+              partsList.push(line.replace(/^\d+\.?\s*/, ""));
+              const pm = line.match(/\[([^\]\*]+)\]?\*(\d+)/);
+              if (pm) {
+                const code = pm[1].trim();
+                const q = parseInt(pm[2], 10);
+                const pName = line.replace(/^\d+\.?\s*/, "").split("(")[0].split("[")[0].trim();
+                if (!partAgg[code]) partAgg[code] = { name: pName, code, qty: 0, planes: new Set() };
+                partAgg[code].qty += q;
+                partAgg[code].planes.add(tail);
+              }
+            });
+            parsedNmcs.push({ tail, base: "依日報", items, qty, note: "", parts: partsList.slice(0, 8) });
+          });
+          nmcsDetails = parsedNmcs;
+          nmcsItemsTotal = sumItems;
+          nmcsQtyTotal = sumQty;
+          const sortedTop = Object.values(partAgg)
+            .map(x => ({ name: x.name, code: x.code, qty: x.qty, planes: x.planes.size }))
+            .sort((a, b) => b.planes - a.planes || b.qty - a.qty)
+            .slice(0, 10);
+          if (sortedTop.length > 0) topParts = sortedTop;
+        }
+      }
+
+      const newEntry = {
+        ...base,
+        date: dateStr,
+        shortDate,
+        total,
+        serviceable,
+        flyable,
+        rate,
+        ctrlCount,
+        nmcsCount,
+        nmcsDetails,
+        topParts,
+        nmcsItemsTotal,
+        nmcsQtyTotal,
+        ctrlItems: parsedCtrlItems,
+        bottleneck: `匯入日報 (${dateStr})：妥善率 ${rate.toFixed(2)}%（目標 ${TARGET_RATE.toFixed(2)}%），管制與不可飛 ${ctrlCount} 架（已解析 ${parsedCtrlItems.length} 架明細）。`
+      };
+
+      const existingIdx = reports.findIndex(x => x.date === dateStr);
+      if (existingIdx >= 0) {
+        reports[existingIdx] = newEntry;
+        currentIndex = existingIdx;
+      } else {
+        reports.push(newEntry);
+        reports.sort((a, b) => a.date.localeCompare(b.date));
+        currentIndex = reports.findIndex(x => x.date === dateStr);
+      }
+
+      const savedOk = saveData();
+      populateDateSelect();
+      renderAll();
+
+      if (meta.autoDownload) {
+        triggerJsonDownload("AJT_Spark_AutoSave");
+      }
+
+      showToast(savedOk
+        ? `已解析並自動存檔 ${dateStr}（共 ${reports.length} 日）`
+        : `已解析 ${dateStr}，但本機存檔受限請手動匯出備份`);
+      return true;
+    }
+
+    // Boot
+    document.addEventListener("DOMContentLoaded", () => {
+      loadData();
+      document.getElementById("autoDownloadToggle").checked = Boolean(meta.autoDownload);
+      updateSaveStatusUI(storageAvailable);
+      populateDateSelect();
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+
+      // Date switch
+      document.getElementById("dateSelect").addEventListener("change", (e) => {
+        currentIndex = parseInt(e.target.value, 10);
+        renderAll();
+      });
+
+      // Bottom Nav Tabs
+      document.querySelectorAll(".bottom-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      // KPI >5 Days shortcut
+      document.getElementById("kpiOver5CardBtn").addEventListener("click", () => {
+        document.getElementById("onlyOver5Toggle").checked = true;
+        renderRepairs();
+        switchTab("repairs");
+      });
+
+      document.getElementById("onlyOver5Toggle").addEventListener("change", renderRepairs);
+      document.getElementById("partSearchInput").addEventListener("input", renderNmcsSearch);
+
+      // Controlled & Non-Fly Drawer Events
+      document.getElementById("kpiCtrlBtn").addEventListener("click", () => openCtrlModal("ALL"));
+      document.getElementById("chartOpenCtrlBtn").addEventListener("click", () => openCtrlModal("ALL"));
+      document.getElementById("openCtrlModalBtn").addEventListener("click", () => openCtrlModal("ALL"));
+      document.getElementById("closeCtrlDrawerBtn").addEventListener("click", () => closeDrawer("ctrlDrawer"));
+      document.getElementById("ctrlDrawer").addEventListener("click", (e) => {
+        if (e.target.id === "ctrlDrawer") closeDrawer("ctrlDrawer");
+      });
+
+      document.querySelectorAll("#ctrlModalFilters .ctrl-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCtrlFilter = btn.getAttribute("data-filter");
+          highlightedTail = null;
+          renderCtrlModal();
+        });
+      });
+
+      const addFormWrap = document.getElementById("addCtrlFormWrap");
+      document.getElementById("toggleAddCtrlFormBtn").addEventListener("click", () => {
+        addFormWrap.classList.toggle("hidden");
+        if (!addFormWrap.classList.contains("hidden")) {
+          document.getElementById("newCtrlTail").focus();
+        }
+      });
+      document.getElementById("cancelAddCtrlBtn").addEventListener("click", () => addFormWrap.classList.add("hidden"));
+
+      document.getElementById("saveNewCtrlBtn").addEventListener("click", () => {
+        const tail = document.getElementById("newCtrlTail").value.trim();
+        const category = document.getElementById("newCtrlCategory").value;
+        const group = document.getElementById("newCtrlGroup").value.trim() || category;
+        const reason = document.getElementById("newCtrlReason").value.trim();
+
+        if (!tail || !reason) {
+          showToast("請填寫機號與管制不派飛原因");
+          return;
+        }
+
+        const r = reports[currentIndex];
+        const list = getNormalizedCtrlItems(r);
+        const existingIdx = list.findIndex(x => x.tail === tail);
+        const record = { tail, category, group, reason };
+
+        if (existingIdx >= 0) list[existingIdx] = record;
+        else list.push(record);
+
+        r.ctrlItems = list;
+        saveData();
+
+        document.getElementById("newCtrlTail").value = "";
+        document.getElementById("newCtrlGroup").value = "";
+        document.getElementById("newCtrlReason").value = "";
+        addFormWrap.classList.add("hidden");
+
+        renderAll();
+        highlightedTail = tail;
+        currentCtrlFilter = "ALL";
+        renderCtrlModal();
+        showToast(`已更新並存檔 ${tail} 管制明細`);
+      });
+
+      // Import & Backup Drawer Events
+      document.getElementById("openImportBtn").addEventListener("click", () => openDrawer("importDrawer"));
+      document.getElementById("closeImportDrawerBtn").addEventListener("click", () => closeDrawer("importDrawer"));
+      document.getElementById("importDrawer").addEventListener("click", (e) => {
+        if (e.target.id === "importDrawer") closeDrawer("importDrawer");
+      });
+
+      document.getElementById("autoDownloadToggle").addEventListener("change", (e) => {
+        meta.autoDownload = e.target.checked;
+        saveData();
+        showToast(meta.autoDownload ? "已開啟解析後同步下載 JSON" : "已改為僅自動存入手機瀏覽器");
+      });
+
+      document.getElementById("fillSampleBtn").addEventListener("click", () => {
+        document.getElementById("importText").value =
+          "115.11.27日現有65架，妥善50架，可飛46架，妥善率76.92%\n" +
+          "不可派飛3架：1129(待試滑/試飛)、1120(待飛安解管)、1107(待飛安解管及試滑後飛試)\n" +
+          "管制派飛1架：1111(限本場功能試飛)";
+      });
+
+      document.getElementById("confirmImportBtn").addEventListener("click", () => {
+        const text = document.getElementById("importText").value;
+        if (parseAndImportReport(text)) {
+          document.getElementById("importText").value = "";
+          closeDrawer("importDrawer");
+        }
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        if (triggerJsonDownload("AJT_Spark_Backup")) {
+          showToast(`已匯出 ${reports.length} 日備份檔`);
+        } else {
+          showToast("匯出失敗，請改用複製備份文字");
+        }
+      });
+
+      document.getElementById("restoreJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].date) {
+              throw new Error("invalid");
+            }
+            reports = parsed.map(r => ({ ...r, ctrlItems: getNormalizedCtrlItems(r) }));
+            reports.sort((a, b) => a.date.localeCompare(b.date));
+            currentIndex = reports.length - 1;
+            saveData();
+            populateDateSelect();
+            renderAll();
+            closeDrawer("importDrawer");
+            showToast(`已成功還原 ${reports.length} 日歷史紀錄！`);
+          } catch (err) {
+            showToast("備份檔格式錯誤，無法還原");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("copyBackupCodeBtn").addEventListener("click", async () => {
+        const payload = JSON.stringify(reports);
+        try {
+          await navigator.clipboard.writeText(payload);
+          showToast(`已複製 ${reports.length} 日備份文字（可貼回上方框還原）`);
+        } catch (err) {
+          document.getElementById("importText").value = payload;
+          document.getElementById("importText").select();
+          showToast("已將備份文字填入上方輸入框，請全選複製");
+        }
+      });
+
+      document.getElementById("resetStorageBtn").addEventListener("click", () => {
+        if (!confirm("確定要重設回 115.11.25–11.26 基準資料嗎？自行匯入的新日報將會清除。")) return;
+        reports = JSON.parse(JSON.stringify(initialReports));
+        currentIndex = reports.length - 1;
+        saveData();
+        populateDateSelect();
+        renderAll();
+        closeDrawer("importDrawer");
+        showToast("已重設為基準資料");
+      });
+    });
+  </script>
+</body>
+</html>
