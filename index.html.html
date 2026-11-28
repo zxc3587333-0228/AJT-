@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>勇鷹高教機（AJT）商維契約規定查詢儀表板｜EH13002L149</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071120',
+              900: '#0c1b33',
+              800: '#132a4f',
+              700: '#1c3b6b',
+              600: '#274e8a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* 搜尋高亮樣式 */
+    mark.hl {
+      background-color: #fde68a;
+      color: #78350f;
+      padding: 0.05rem 0.25rem;
+      border-radius: 0.25rem;
+      font-weight: 700;
+    }
+
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* 手風琴平滑箭頭旋轉 */
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+    .accordion-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Toast 動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-show {
+      animation: fadeSlideUp 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- ==================== 頂部軍方後勤資訊列 ==================== -->
+  <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-slate-900 text-white border-b-2 border-amber-500/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <!-- 標題列 -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <!-- 軍方盾牌圖示 SVG -->
+          <div class="shrink-0 w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-inner">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7.5 3v6c0 5.25-3.2 8.95-7.5 10.5C7.7 20.95 4.5 17.25 4.5 12V6L12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 tracking-wide">
+                國防部空軍履約管理專用
+              </span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                甲方權益最大化視角
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              勇鷹高教機（AJT）保修維護委託民間經營案 — 契約規定查詢儀表板
+            </h1>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span><strong class="text-amber-300">案號：</strong>EH13002L149</span>
+              <span class="text-slate-500">｜</span>
+              <span><strong class="text-amber-300">履約期間：</strong>113/07/01 ~ 115/12/31</span>
+              <span class="text-slate-500">｜</span>
+              <span><strong class="text-amber-300">預估總價：</strong>NT$4,001,916,780</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側快速狀態資訊 -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div class="px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-slate-200">
+            <span class="text-slate-400 block">核心條文收錄</span>
+            <span class="font-bold text-amber-300">附錄D 20節 · 附錄F 18程序 · 通用18條</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 張關鍵基準 KPI 卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5">
+        <!-- KPI 1 -->
+        <div class="rounded-xl bg-slate-800/75 border border-slate-700/80 p-4 hover:border-sky-400/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-300">機隊妥善率目標</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">第 3.2.17 條</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-white">73%</span>
+            <span class="text-xs text-amber-300 font-medium">合約商負完全責任</span>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            每日 <strong class="text-white">0600</strong> 確認前日妥善率；容許待件機數管控基準僅 7 架（以 66 架計）。
+          </p>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="rounded-xl bg-slate-800/75 border border-slate-700/80 p-4 hover:border-emerald-400/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">地面裝備妥善率</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">第 3.2.29 條</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2.5 flex-wrap">
+            <div>
+              <span class="text-2xl font-extrabold text-white">85%↑</span>
+              <span class="text-xs text-slate-300 ml-1">特種車輛</span>
+            </div>
+            <span class="text-slate-500">/</span>
+            <div>
+              <span class="text-2xl font-extrabold text-white">90%↑</span>
+              <span class="text-xs text-slate-300 ml-1">一般地裝</span>
+            </div>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            未達部頒標準且無不可歸責事由者，逕依第 17.7 條計罰。
+          </p>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="rounded-xl bg-slate-800/75 border border-slate-700/80 p-4 hover:border-amber-400/60 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">採購與加價保護</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">第 11.1.3.D 條</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-amber-300">NT$90萬</span>
+            <span class="text-xs text-slate-200 font-medium">單項加價上限</span>
+          </div>
+          <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+            第 2~5 項屬<strong class="text-white">開口契約無保底</strong>、額度可互流用；裝機完工始計價。
+          </p>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="rounded-xl bg-red-950/50 border border-red-500/40 p-4 hover:border-red-400/80 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-red-300">甲方核心威懾</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red-500/25 text-red-200">王牌條款</span>
+          </div>
+          <div class="mt-2 text-base font-extrabold text-white leading-snug">
+            爭議禁停工｜浮報罰 3 倍
+          </div>
+          <p class="mt-1.5 text-xs text-red-200/90 leading-relaxed">
+            違約金與返還資產經<strong class="text-white">法院公證逕付強制執行</strong>；甲方得暫停驗收付款。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主內容容器 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== 全域即時搜尋與快速標籤篩選 ==================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+      <!-- 搜尋列 -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </div>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="輸入關鍵字即時跨分頁檢索（如：妥善率、73%、保固、重複故障、英文、90萬、7折、3倍、公證、停工、陸資、44938、飛危、MDM）..."
+            class="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 outline-none transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="清除搜尋"
+            class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 熱門關鍵字快速點選（桌面與平板快捷） -->
+        <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap">
+          <span class="text-xs font-medium text-slate-500 shrink-0 hidden md:inline">熱搜：</span>
+          <button type="button" data-quick-kw="73%" class="quick-kw-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-navy-900 hover:text-white transition">73%</button>
+          <button type="button" data-quick-kw="重複故障" class="quick-kw-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-navy-900 hover:text-white transition">重複故障</button>
+          <button type="button" data-quick-kw="3倍" class="quick-kw-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-red-700 hover:text-white transition">3倍</button>
+          <button type="button" data-quick-kw="公證" class="quick-kw-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-600 hover:text-white transition">公證</button>
+          <button type="button" data-quick-kw="MDM" class="quick-kw-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-navy-900 hover:text-white transition">MDM</button>
+        </div>
+      </div>
+
+      <!-- 快速篩選標籤按鈕 -->
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100" id="tagFilterBar">
+        <span class="text-xs font-semibold text-slate-500 mr-1">快速篩選：</span>
+        <button type="button" data-tag="all" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-navy-900 text-white border-navy-900 shadow-sm">
+          全部條文
+        </button>
+        <button type="button" data-tag="trump" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100">
+          🛡️ 甲方王牌條款
+        </button>
+        <button type="button" data-tag="penalty" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-red-50 text-red-800 border-red-200 hover:bg-red-100">
+          ⚖️ 罰則與違約金
+        </button>
+        <button type="button" data-tag="readiness" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100">
+          ✈️ 妥善率與飛訓
+        </button>
+        <button type="button" data-tag="maintenance" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200">
+          🔧 修護與重複故障
+        </button>
+        <button type="button" data-tag="pricing" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100">
+          💰 計價與查帳
+        </button>
+        <button type="button" data-tag="security" class="tag-btn px-3 py-1.5 rounded-full text-xs font-semibold transition border bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100">
+          🔒 國安與資安
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 全域搜尋 / 標籤篩選結果面板（動態顯示） ==================== -->
+    <section id="searchResultsSection" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-navy-900 text-white rounded-xl px-4 py-3 shadow">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-500 text-navy-950 font-bold text-xs" id="searchResultCount">0</span>
+          <span id="searchResultSummary" class="font-medium">跨分頁即時檢索結果</span>
+        </div>
+        <button
+          id="resetFilterBtn"
+          type="button"
+          class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white transition"
+        >
+          清除篩選並返回分頁檢視
+        </button>
+      </div>
+      <div id="searchResultsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 五大功能分頁導覽 ==================== -->
+    <div id="mainTabsWrapper" class="space-y-5">
+      <nav aria-label="功能分頁" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-1.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5" id="tabButtonsContainer">
+          <button type="button" data-tab="tab-architecture" class="tab-btn active-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-center">
+            <span>1. 契約架構與順位</span>
+          </button>
+          <button type="button" data-tab="tab-appendix-d" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-center">
+            <span>2. 附錄 D（20節）</span>
+          </button>
+          <button type="button" data-tab="tab-appendix-f" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-center">
+            <span>3. 附錄 F 甲方要求</span>
+          </button>
+          <button type="button" data-tab="tab-penalties" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-center">
+            <span>4. 計罰武器與試算</span>
+          </button>
+          <button type="button" data-tab="tab-general-submittals" class="tab-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-center">
+            <span>5. 通用條款＆送審表</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ==================== 分頁 1：契約架構與優先順序 ==================== -->
+      <section id="tab-architecture" class="tab-panel space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- 左側 2 欄：契約文件優先適用順序 -->
+          <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200">
+              <div>
+                <h2 class="text-lg font-extrabold text-navy-900">契約文件解釋與適用優先順序</h2>
+                <p class="text-xs text-slate-500 mt-0.5">依據：附錄 D《契約附加條款》第 1.2.1 條、第 1.2.2 條及採購計畫清單第（二十一）項</p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 self-start">
+                同順序文件：簽署在後者優先
+              </span>
+            </div>
+
+            <div id="hierarchyList" class="mt-4 space-y-2.5"></div>
+          </div>
+
+          <!-- 右側 1 欄：甲方所屬單位職權對照 & 動態拘束力提示 -->
+          <div class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+              <h2 class="text-lg font-extrabold text-navy-900 pb-3 border-b border-slate-200">
+                甲方所屬單位職權對照
+                <span class="block text-xs font-normal text-slate-500 mt-0.5">依據：附錄 D 第 1.3.2 條</span>
+              </h2>
+              <div id="authorityCards" class="mt-4 space-y-3"></div>
+            </div>
+
+            <!-- 甲方策略提示框 -->
+            <div class="bg-gradient-to-br from-navy-900 to-slate-800 text-white rounded-2xl p-5 shadow-sm border border-amber-500/40">
+              <div class="flex items-center gap-2 text-amber-300 font-bold text-sm mb-2">
+                <span>🛡️ 甲方動態修訂特權（第 1.2.6 條）</span>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed">
+                軍方使用單位得配合國防政策與法規變更，<strong class="text-amber-300">隨時增列、刪除、修正或補充附錄 F《甲方要求》</strong>，無須走繁複正式修約流程，發文通知後即視同契約文件一部分並具強制拘束力；違反者得依<strong class="text-red-300">第 17.7.1.G 條</strong>每次處 NT$2 萬元懲罰性違約金且<strong class="text-red-300">得連續處罰</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 2：附錄 D 契約附加條款（20 節） ==================== -->
+      <section id="tab-appendix-d" class="tab-panel hidden space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-900">附錄 D：契約附加條款（共 20 節完整目錄與重點解析）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">共 59 頁；本案核心規範，效力優先於附錄 F 與國防部通用條款。點擊各節可展開詳細條號與甲方重點。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer select-none">
+              <input id="onlyTrumpToggle" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>僅看含「甲方王牌」章節</span>
+            </label>
+            <button id="expandAllDBtn" type="button" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">
+              全部展開
+            </button>
+            <button id="collapseAllDBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold transition">
+              全部收合
+            </button>
+          </div>
+        </div>
+
+        <div id="appendixDContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 分頁 3：附錄 F 甲方要求 ==================== -->
+      <section id="tab-appendix-f" class="tab-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-900">附錄 F：甲方要求（各項作業程序與規定，共 120 頁）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">涵蓋日常機務運作、品管飛安、補給計價、稽核監工與資安保密；違反任一規定得依第 17.7.1.G 條連續處罰 NT$2 萬元。</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="appendixFCatFilters">
+            <button type="button" data-fcat="all" class="fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white">全部類別</button>
+            <button type="button" data-fcat="ops" class="fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">機務修護與戰備</button>
+            <button type="button" data-fcat="qa" class="fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">品管、飛安與技令</button>
+            <button type="button" data-fcat="supply" class="fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">補給、計價與稽核</button>
+            <button type="button" data-fcat="sec" class="fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">資安與保密</button>
+          </div>
+        </div>
+
+        <div id="appendixFContainer" class="space-y-6"></div>
+      </section>
+
+      <!-- ==================== 分頁 4：計罰武器與互動試算工具 ==================== -->
+      <section id="tab-penalties" class="tab-panel hidden space-y-6">
+        <!-- 上半部：兩個互動試算器 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 試算器 1：飛訓時數不足價款扣減試算器（第 11.5 條） -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+            <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold">✈️ 飛訓時數不足價款扣減試算器</h3>
+                <p class="text-xs text-slate-300 mt-0.5">附錄 D 第 11.5 條｜每減少 1 小時扣減 NT$44,938</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">年度結算</span>
+            </div>
+            <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div>
+                  <label for="calcFlightYear" class="block text-xs font-bold text-slate-700 mb-1.5">選擇結算年度（臺東＋岡山兩基地合計基準）</label>
+                  <select id="calcFlightYear" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:bg-white focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 outline-none">
+                    <option value="3842">113 年下半年（113/07/01~12/31）— 基準 3,842 小時</option>
+                    <option value="10292" selected>114 年度（114/01/01~12/31）— 基準 10,292 小時</option>
+                    <option value="11718">115 年度（115/01/01~12/31）— 基準 11,718 小時</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="calcActualHours" class="block text-xs font-bold text-slate-700 mb-1.5">輸入兩基地實際總飛訓時數（小時）</label>
+                  <input
+                    id="calcActualHours"
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    value="9800"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base font-bold text-slate-900 focus:bg-white focus:border-navy-700 focus:ring-2 focus:ring-navy-700/20 outline-none"
+                  />
+                </div>
+              </div>
+
+              <!-- 計算結果卡片 -->
+              <div id="flightCalcResult" class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                <div class="flex justify-between text-xs text-slate-600">
+                  <span>年度基準時數：</span>
+                  <strong id="resFlightBase" class="text-slate-900">10,292 小時</strong>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600">
+                  <span>短少飛訓時數：</span>
+                  <strong id="resFlightShortfall" class="text-red-600">492 小時</strong>
+                </div>
+                <div class="pt-2 border-t border-slate-200 flex items-baseline justify-between">
+                  <span class="text-sm font-bold text-slate-800">應扣減委託價款：</span>
+                  <span id="resFlightDeduction" class="text-2xl font-extrabold text-red-600">NT$22,109,496</span>
+                </div>
+                <p id="resFlightNote" class="text-xs text-slate-500 leading-relaxed">
+                  乙方須於每年 1 月 15 日前送交統計資料；甲方得逕由最近一期價款扣減，不足者限期繳交。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 試算器 2：逾期違約金與上限試算器（第 17.7 條） -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+            <div class="bg-red-900 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-extrabold">⚖️ 逾期違約金與 20% 上限試算器</h3>
+                <p class="text-xs text-red-200 mt-0.5">附錄 D 第 17.7 條、第 8.7.6 條及附錄 F 保固洽賠規定</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-bold border border-white/20">逕付強制執行</span>
+            </div>
+            <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-3.5">
+                <div>
+                  <label for="calcPenaltyType" class="block text-xs font-bold text-slate-700 mb-1.5">選擇計罰類型與日費率</label>
+                  <select id="calcPenaltyType" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:bg-white focus:border-red-700 focus:ring-2 focus:ring-red-700/20 outline-none">
+                    <option value="0.001|general">一般違約 / 工委單逾期 / 週檢特檢落後（每日 0.1%）</option>
+                    <option value="0.0005|suspend">擅自中斷營運（每日 0.05%）</option>
+                    <option value="0.001|warranty">保固件逾期送修/修復（每日 0.1%，達 20% 退全額）</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="calcBaseAmount" class="block text-xs font-bold text-slate-700 mb-1.5">計罰基準金額（NT$）</label>
+                    <input
+                      id="calcBaseAmount"
+                      type="number"
+                      min="0"
+                      step="10000"
+                      value="5000000"
+                      class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-red-700 focus:ring-2 focus:ring-red-700/20 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="calcOverdueDays" class="block text-xs font-bold text-slate-700 mb-1.5">逾期日數（日曆天）</label>
+                    <input
+                      id="calcOverdueDays"
+                      type="number"
+                      min="0"
+                      step="1"
+                      value="30"
+                      class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-red-700 focus:ring-2 focus:ring-red-700/20 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer select-none">
+                  <input id="calcExtendedBreach" type="checkbox" class="mt-0.5 rounded text-red-600 focus:ring-red-500" />
+                  <span class="text-xs text-amber-950 leading-snug">
+                    <strong>第 8.7.6 條加嚴情境：</strong>展延期限後因可歸責於乙方原因再次逾期（<strong>不受 20% 上限限制</strong>，作為懲罰性損害賠償）
+                  </span>
+                </label>
+              </div>
+
+              <!-- 計算結果卡片 -->
+              <div class="rounded-xl bg-red-50/70 border border-red-200 p-4 space-y-2">
+                <div class="flex justify-between text-xs text-slate-700">
+                  <span>每日違約金：</span>
+                  <strong id="resDailyFine" class="text-slate-900">NT$5,000 / 日</strong>
+                </div>
+                <div class="flex justify-between text-xs text-slate-700">
+                  <span>20% 法定上限金額：</span>
+                  <strong id="resCapAmount" class="text-slate-900">NT$1,000,000</strong>
+                </div>
+                <div class="pt-2 border-t border-red-200 flex items-baseline justify-between">
+                  <span class="text-sm font-bold text-red-900">應計罰違約金：</span>
+                  <span id="resFinalFine" class="text-2xl font-extrabold text-red-700">NT$150,000</span>
+                </div>
+                <div id="resPenaltyAlerts" class="text-xs space-y-1 pt-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下半部：甲方高威懾力罰則速查表 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50">
+            <div>
+              <h2 class="text-lg font-extrabold text-navy-900">甲方高威懾力罰則速查表</h2>
+              <p class="text-xs text-slate-500 mt-0.5">彙整附錄 D 第 17.7 條、第 11.4.2 條、第 10.2 條及附錄 F 核心懲罰性條款（違約金均經公證得逕付強制執行）</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200 self-start">
+              可直接自貨款或履保金扣抵
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 text-left font-bold whitespace-nowrap">條號依據</th>
+                  <th class="px-4 py-3 text-left font-bold">違約態樣</th>
+                  <th class="px-4 py-3 text-left font-bold">計罰標準</th>
+                  <th class="px-4 py-3 text-left font-bold">上限 / 特殊效力與甲方優勢</th>
+                </tr>
+              </thead>
+              <tbody id="penaltyTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 分頁 5：通用條款（18 條）& 指定送審文件追蹤表 ==================== -->
+      <section id="tab-general-submittals" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 左側（5 欄）：國防部內購勞務採購契約通用條款 18 條 + 7 附屬文件 -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+              <div class="pb-3 border-b border-slate-200">
+                <h2 class="text-lg font-extrabold text-navy-900">國防部內購勞務採購契約通用條款</h2>
+                <p class="text-xs text-slate-500 mt-0.5">共 56 頁、18 條（112.1.30 版）；作為附錄 D 未明定事項之補充依據</p>
+              </div>
+
+              <!-- 重點高亮卡片：第14條第10款第3目 -->
+              <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950">
+                <div class="font-extrabold text-amber-900 mb-1">🛡️ 必知王牌：第 14 條第 10 款第 3 目</div>
+                <p class="leading-relaxed">
+                  廠商因<strong>故意或重大過失</strong>所致之損害賠償責任，<strong>不受契約價金總額上限之限制</strong>；機關並得依第 5 條第 10 款逕自應付價金或保證金扣抵。
+                </p>
+              </div>
+
+              <div id="generalTermsList" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
+            </div>
+
+            <!-- 7 項附屬文件清單 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+              <h3 class="text-base font-extrabold text-navy-900 pb-2.5 border-b border-slate-200">
+                通用條款 7 項附屬表單與切結書
+              </h3>
+              <ul id="generalAttachmentsList" class="mt-3 space-y-2 text-xs text-slate-700"></ul>
+            </div>
+          </div>
+
+          <!-- 右側（7 欄）：附錄 F 附表 2 契約指定文件送審追蹤表 -->
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-slate-200 space-y-3 bg-slate-50">
+              <div>
+                <h2 class="text-lg font-extrabold text-navy-900">契約指定文件送審追蹤表（附錄 F 附表 2）</h2>
+                <p class="text-xs text-slate-500 mt-0.5">乙方未能按時送達，甲方使用單位得以備忘錄通知稽催，逾期得依第 17.7.1.G 條計罰</p>
+              </div>
+              <!-- 週期篩選按鈕 -->
+              <div class="flex flex-wrap gap-1.5" id="submittalCycleFilters">
+                <button type="button" data-cycle="all" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">全部</button>
+                <button type="button" data-cycle="monthly" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">每月</button>
+                <button type="button" data-cycle="quarterly" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">每季</button>
+                <button type="button" data-cycle="semiannual" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">每半年</button>
+                <button type="button" data-cycle="annual" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">每年</button>
+                <button type="button" data-cycle="event" class="cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">簽約與視需要</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto flex-1">
+              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-navy-900 text-white text-xs">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-bold">送審文件名稱</th>
+                    <th class="px-4 py-3 text-left font-bold whitespace-nowrap">依據條款</th>
+                    <th class="px-4 py-3 text-left font-bold">辦理時機 / 期限</th>
+                    <th class="px-4 py-3 text-center font-bold whitespace-nowrap">週期</th>
+                  </tr>
+                </thead>
+                <tbody id="submittalsTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 頁尾 ==================== -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 border-t border-slate-800 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>勇鷹高教機（AJT）保修維護委託民間經營案（EH13002L149）｜履約管理內部輔助查詢儀表板</div>
+      <div class="text-slate-500">實際爭議處理與公文援引請以正式簽署之最新核定版契約文件為準</div>
+    </div>
+  </footer>
+
+  <!-- ==================== Toast 提示訊息盒（取代 alert） ==================== -->
+  <div id="toastBox" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-amber-400/50 flex items-center gap-2">
+    <span class="text-amber-400">✓</span>
+    <span id="toastMessage">已複製至剪貼簿</span>
+  </div>
+
+  <!-- ==================== 核心資料與互動邏輯 ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. 契約資料庫定義
+         ============================================================ */
+
+      // 分頁 1：契約文件優先適用順序
+      const CONTRACT_HIERARCHY = [
+        {
+          rank: 1,
+          title: '決標紀錄',
+          pages: '決標後納入',
+          summary: '載明得標廠商、決標價格及各品項費率（如內/外修處理費率、內/外購加價銷售率）之最高優先文件。',
+          tags: ['pricing'],
+          trump: false,
+        },
+        {
+          rank: 2,
+          title: '附錄 B：採購計畫清單',
+          pages: '4 頁',
+          summary: '含第 1~5 項預算（總價 NT$4,001,916,780）、第 2~5 項開口契約無保底且額度可互流用、全案免稅條件、嚴禁陸資與中國大陸（含港澳）產品及勞務、合意管轄臺灣臺北地方法院。',
+          tags: ['trump', 'pricing', 'security'],
+          trump: true,
+        },
+        {
+          rank: 3,
+          title: '附錄 C：工作範圍',
+          pages: '6 頁',
+          summary: '壹、移轉單位與能量（O/L、I/L、NDI、逃生、通導、配件、地裝）；貳、乙方應辦理工作（一至十七項：平時維修、戰時動員、壽期支援 TCP/CIP/DMS、包搬儲運、專案管理、物料供補、構型管理 UCCB、飛安資料 ACSMU、技術支援與除帳）；參、遷建或改建政策配合。',
+          tags: ['maintenance', 'readiness'],
+          trump: false,
+        },
+        {
+          rank: 4,
+          title: '附錄 D：契約附加條款',
+          pages: '59 頁',
+          summary: '本案最核心法律規範，共 20 節。效力優先於附錄 F《甲方要求》與國防部通用條款，涵蓋妥善率、履約管理、保固、計價查驗、違約金、爭議禁停工與公證強制執行。',
+          tags: ['trump', 'penalty', 'readiness', 'pricing'],
+          trump: true,
+        },
+        {
+          rank: 5,
+          title: '附錄 E：支援規範',
+          pages: '9 頁',
+          summary: '包含 E-1 土地支援規範、E-2 建物支援規範、E-3 動產支援規範；其中所定違約金均納入法院公證逕付強制執行範圍。',
+          tags: ['penalty'],
+          trump: false,
+        },
+        {
+          rank: 6,
+          title: '附錄 F：甲方要求',
+          pages: '120 頁',
+          summary: '軍方日常機務、補給、品管、稽核與保密作業程序與規定。依第 1.2.6 條甲方得隨時動態增修並具契約強制力，違規依第 17.7.1.G 條罰 NT$2 萬並得連續處罰。',
+          tags: ['trump', 'penalty', 'maintenance', 'security'],
+          trump: true,
+        },
+        {
+          rank: 7,
+          title: '附錄 G：工作項目及附件修護能量清冊',
+          pages: '8 頁',
+          summary: '明列品質管制、修護管制、飛機修維護工作項目及附件能量修護清冊。',
+          tags: ['maintenance'],
+          trump: false,
+        },
+        {
+          rank: 8,
+          title: '附錄 H：移交資產清冊',
+          pages: '22 頁',
+          summary: '詳列移交予乙方經營使用之土地、建物、裝備與手工具清冊（計 661 項 6,789 件等），為期滿或期前終止返還資產之公證強制執行依據。',
+          tags: ['maintenance'],
+          trump: false,
+        },
+        {
+          rank: 9,
+          title: '附錄 I：經營計畫書格式',
+          pages: '3 頁',
+          summary: '規範乙方正式營運前須提送並於每年 1 月更新之經營計畫書 6 章格式（公司簡介、經營、品質、財務、應變安全、價格說明）。',
+          tags: ['pricing'],
+          trump: false,
+        },
+        {
+          rank: 10,
+          title: '國防部內購勞務採購契約通用條款及其他本軍規定與技令',
+          pages: '56 頁',
+          summary: '含通用條款 18 條、7 項附屬文件/切結書，及空軍修護教範、空軍修護管理作業手冊、技術命令等本軍頒定相關規定。',
+          tags: ['maintenance', 'security'],
+          trump: false,
+        },
+      ];
+
+      // 甲方所屬單位職權（第 1.3.2 條）
+      const AUTHORITY_ROLES = [
+        {
+          role: '甲方',
+          org: '國防部',
+          desc: '負責辦理本案簽約、修約、解除或終止契約等最高權責作業。',
+          badge: '最高締約機關',
+          color: 'border-navy-700 bg-navy-900/5',
+        },
+        {
+          role: '甲方管制單位',
+          org: '國防部空軍司令部',
+          desc: '辦理履約督導、審核及履約爭議處理；轉呈甲方辦理履保金退還；核頒甲方要求規定；對重複故障與飛安事件擁有最終認定/判定權。',
+          badge: '督導與終審',
+          color: 'border-amber-500 bg-amber-50/70',
+        },
+        {
+          role: '甲方代理人',
+          org: '空軍保修指揮部',
+          desc: '行使空軍修護、補給各項手冊規定賦予之業管職權，具履約督導權責；審查逾新品 65% 修理案與專業指部支援協調。',
+          badge: '後勤業管監督',
+          color: 'border-sky-500 bg-sky-50/60',
+        },
+        {
+          role: '甲方使用單位',
+          org: '空軍飛行訓練指揮部 ＆ 空軍第七戰術戰鬥機聯隊',
+          desc: '代理甲方辦理第一線日常履約管理、審核、請購、驗收（含減價收受）、付款、核頒/修訂附錄 F 甲方要求與每日稽核監工。',
+          badge: '一線履約執行',
+          color: 'border-emerald-500 bg-emerald-50/60',
+        },
+      ];
+
+      // 分頁 2：附錄 D 契約附加條款 20 節完整資料
+      const APPENDIX_D_SECTIONS = [
+        {
+          num: '第 1 節',
+          title: '總則',
+          hasTrump: true,
+          tags: ['trump', 'security', 'readiness'],
+          clauses: [
+            {
+              code: '1.1',
+              name: '乙方之變更與登記義務',
+              detail: '乙方外國人投資比例依「國防部科技工業機構委託民間經營管理辦法」第 4 條不得超過實收資本額 45%；經營期間實收資本額及「公司淨值＋履保金餘額＋甲方為受益人保險金」合計皆不得低於 NT$400,191,678。',
+              trump: false,
+              tags: ['security', 'pricing'],
+            },
+            {
+              code: '1.2',
+              name: '契約文件（含 1.2.6 甲方動態修訂附錄 F 特權）',
+              detail: '明定 10 層文件優先順位。第 1.2.6 條賦予甲方使用單位得配合國防政策與法規，隨時增列、刪除、修正或補充附錄 F「甲方要求」，無須正式修約即視為契約一部分並具強制拘束力。',
+              trump: true,
+              tags: ['trump'],
+            },
+            {
+              code: '1.3',
+              name: '定義',
+              detail: '除另有規定外，天數均以「日曆天」計算（含例假日與國定假日）。年度定義：第 1 年度為 113/7/1~12/31，第 2 年度為 114/1/1~12/31，115 年以此類推。明定甲方四級機關職權與內/外購、內/外修定義。',
+              trump: false,
+              tags: ['readiness'],
+            },
+          ],
+        },
+        {
+          num: '第 2 節',
+          title: '經營權、經營範圍及經營期限',
+          hasTrump: true,
+          tags: ['trump', 'maintenance', 'pricing'],
+          clauses: [
+            {
+              code: '2.1',
+              name: '經營權',
+              detail: '甲方提供本廠區土地、建物、設施與機具供乙方經營，乙方自行負擔一切經營費用；嚴禁運用本廠區產能餘力或甲方資產向第三人提供服務或用於乙方其他業務（勇鷹高教機相關除外）。',
+              trump: false,
+              tags: ['maintenance'],
+            },
+            {
+              code: '2.2',
+              name: '經營範圍（2.1.6 本軍能量送回不得請款）',
+              detail: '本廠區不具有之能量，若屬甲方代理人專業工廠階層（一、三指部）具備翻修能量之修理循環件，乙方應循原交修體系送回軍方專責單位處理，不得另向甲方請款。移交裝備修校如軍方有能量不另計勞務費，無能量由乙方自費。',
+              trump: true,
+              tags: ['trump', 'maintenance', 'pricing'],
+            },
+            {
+              code: '2.3',
+              name: '經營期限（113/7/1 ~ 115/12/31）',
+              detail: '經營期自 113 年 7 月 1 日至 115 年 12 月 31 日。正式營運日前須提送經營計畫書（每年 1 月更新）並完成與原廠簽署 AJT 型機 TCP 及 F124-200TW 發動機 CIP 契約（須附中譯本備查）。',
+              trump: false,
+              tags: ['maintenance', 'readiness'],
+            },
+          ],
+        },
+        {
+          num: '第 3 節',
+          title: '雙方之義務、承諾與擔保',
+          hasTrump: true,
+          tags: ['trump', 'readiness', 'maintenance', 'security', 'penalty'],
+          clauses: [
+            {
+              code: '3.1',
+              name: '甲方之義務',
+              detail: '辦理督導與稽核，依需求委託工作並依第 11 節辦理計價與付款。',
+              trump: false,
+              tags: ['pricing'],
+            },
+            {
+              code: '3.2',
+              name: '乙方之義務（妥善率 73% / 地裝 85%~90% / 誤拆自付）',
+              detail: '• 3.2.17：對機隊妥善率（73%）負完全契約責任，須以最大能量拆件週轉或調整工時支援，未達標除不可抗力外依第 17.7 條計罰。\n• 3.2.18：器材以 PQDR 或專案拆檢送專業工廠檢試結果符合規範（無故障誤拆），衍生拆檢及試驗費由乙方自付，重複施工不得計價。\n• 3.2.23：每日 0600 時前完成前一日「每日妥善率情況表」並與使用單位確認。\n• 3.2.29：移交之特種車輛妥善率保持 85% 以上、各類地面裝備保持 90% 以上，未達標依 17.7 條計罰。\n• 3.2.3 / 3.2.10：配合演訓、戰備轉場之人員交通食宿與一切稅捐成本均由乙方自行負擔。',
+              trump: true,
+              tags: ['trump', 'readiness', 'maintenance', 'penalty'],
+            },
+            {
+              code: '3.3',
+              name: '轉包分包限制',
+              detail: '採購計畫清單第 2~5 項屬主要部分，乙方應自行履行並由漢翔公司出具允許裝機合格認證，不得轉包；違者甲方得解約、終止或沒收履保金並求償。每年 6 月 30 日及 12 月 30 日前須報備衛星廠商資料。',
+              trump: true,
+              tags: ['trump', 'maintenance', 'penalty'],
+            },
+            {
+              code: '3.4',
+              name: '乙方聲明與擔保（嚴禁陸資與大陸港澳產品）',
+              detail: '嚴禁使用原產地為中國大陸（含香港、澳門）之財物及勞務；履約員工不得具大陸國籍、外勞或曾犯國安法、國家機密保護法等罪（偵查審理中亦同），查獲屬實甲方得逕行終止或解約。',
+              trump: true,
+              tags: ['trump', 'security', 'penalty'],
+            },
+          ],
+        },
+        {
+          num: '第 4 節',
+          title: '交付乙方資產範圍及交接',
+          hasTrump: false,
+          tags: ['maintenance', 'pricing'],
+          clauses: [
+            {
+              code: '4.1',
+              name: '資產範圍',
+              detail: '詳附錄 H 移交資產清冊（土地、建物、裝備、手工具）。',
+              trump: false,
+              tags: ['maintenance'],
+            },
+            {
+              code: '4.2',
+              name: '資產交接（中科院移交未完工工單與保固）',
+              detail: '正式營運 90 日前由中科院造冊移交未完工工單、交修品項（LRU）與器材耗用清冊；屬原委製協議書保固範圍續由中科院無償維修，自交接日起移交資產由乙方負完全保管維護修繕責任。',
+              trump: false,
+              tags: ['maintenance'],
+            },
+            {
+              code: '4.3',
+              name: '優先使用甲方移轉器材或物料',
+              detail: '乙方應優先使用甲方移轉之器材物料；未依規定優先使用經查獲者，甲方得不支付乙方銷售該等器材物料之加價銷售金額。',
+              trump: false,
+              tags: ['pricing', 'maintenance'],
+            },
+          ],
+        },
+        {
+          num: '第 5 節',
+          title: '甲方資產使用之範圍及限制',
+          hasTrump: false,
+          tags: ['maintenance'],
+          clauses: [
+            { code: '5.1', name: '用途', detail: '移交資產僅限於履行本契約委託工作使用。', trump: false, tags: ['maintenance'] },
+            { code: '5.2', name: '現狀交付', detail: '甲方資產以現狀交付乙方點收使用。', trump: false, tags: ['maintenance'] },
+            { code: '5.3', name: '資產使用及責任歸屬', detail: '移交後由乙方負善良管理人保管、維護與損壞賠償責任。', trump: false, tags: ['maintenance'] },
+            { code: '5.4', name: '資產改良與增建', detail: '如需擴整建或改良須經甲方代理人或使用單位核准。', trump: false, tags: ['maintenance'] },
+            { code: '5.5', name: '更新', detail: '移交之工廠機具、手工具、一般裝具如報廢、損壞或遺失，乙方應自費添購新品；屬甲方同意出資更新之資產，產權歸甲方且不另付乙方加價銷售金額。', trump: false, tags: ['maintenance', 'pricing'] },
+            { code: '5.6', name: '轉租禁止', detail: '嚴禁將甲方提供之土地、建物或資產轉租、出借或設定負擔予第三人。', trump: false, tags: ['maintenance'] },
+            { code: '5.7', name: '資產報廢', detail: '須依國軍廢舊及不適用物資處理規定程序辦理報廢。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+        {
+          num: '第 6 節',
+          title: '訂約權利金及履約保證金',
+          hasTrump: false,
+          tags: ['pricing', 'penalty'],
+          clauses: [
+            { code: '6.1', name: '訂約權利金', detail: '依契約及決標條件規範訂約權利金事項。', trump: false, tags: ['pricing'] },
+            { code: '6.2', name: '履約保證金', detail: '乙方接獲決標通知次日起 30 日內繳納履約保證金；違約、損害賠償或拒不改正代辦費用得逕自履保金扣抵或沒收。', trump: false, tags: ['pricing', 'penalty'] },
+            { code: '6.3', name: '繳納代金', detail: '規範相關代金繳納義務與程序。', trump: false, tags: ['pricing'] },
+          ],
+        },
+        {
+          num: '第 7 節',
+          title: '保險',
+          hasTrump: false,
+          tags: ['security', 'maintenance'],
+          clauses: [
+            { code: '7.1', name: '應辦理之保險', detail: '乙方須於正式營運日前完成保險計畫及各類保單投保並送軍方備查，以保障甲方資產與履約風險。', trump: false, tags: ['maintenance'] },
+            { code: '7.2', name: '保險計畫變更', detail: '保險計畫如有異動或修訂，應於 30 日內送交空軍備查。', trump: false, tags: ['maintenance'] },
+            { code: '7.3', name: '乙方未依規定投保之責任', detail: '未依約投保、保額不足或無法獲理賠時，所生一切損失概由乙方負完全賠償責任。', trump: false, tags: ['penalty'] },
+          ],
+        },
+        {
+          num: '第 8 節',
+          title: '履約管理',
+          hasTrump: true,
+          tags: ['trump', 'pricing', 'penalty', 'maintenance'],
+          clauses: [
+            { code: '8.1', name: '獨立設帳及開設專戶', detail: '須開設經甲方同意之計畫專戶，營運收支悉數進出專戶；若財務或營運發生重大不利變化，甲方管制單位得限制專戶資金運用或要求雙方聯簽動用。', trump: false, tags: ['pricing'] },
+            { code: '8.2', name: '資產目錄', detail: '自正式營運日起詳實登載資產目錄並妥善保存所有生產、業務、維修紀錄與圖說。', trump: false, tags: ['maintenance'] },
+            { code: '8.3', name: '表冊備查', detail: '每年 1/31 及 7/31 前提送會計師簽證財報與專案損益表；年度結束 90 日內送資產目錄與年終報告；單價逾 NT$10 萬元請款品項須檢附詢價紀錄；每月提列移轉器材消耗與用料報表。', trump: false, tags: ['pricing'] },
+            {
+              code: '8.4',
+              name: '甲方職權（8.4.2 隨時無條件查帳與調閱）',
+              detail: '甲方使用單位得隨時以任何方式執行督導管制，並得偕同顧問稽核、查驗、閱覽乙方業務、生產、品保、帳目及財務情形並要求影本，乙方不得拒絕或妨礙，且須無條件提供監工辦公空間與設施。',
+              trump: true,
+              tags: ['trump', 'pricing'],
+            },
+            {
+              code: '8.5',
+              name: '指示改正（限期至多 14 日，逾期軍方代辦並扣款）',
+              detail: '發現違失得以書面限期（至多 14 日）要求改善；乙方拒不配合或逾期未改時，甲方得逕行委由第三人或自行代為辦理，費用由乙方負擔並逕自貨款或履保金扣除，且得不另催告直接解約。',
+              trump: true,
+              tags: ['trump', 'penalty'],
+            },
+            { code: '8.6', name: '申復', detail: '就乙方所為申復，甲方使用單位應於 14 日內答覆；仍有異議則依第 19 節爭議解決程序辦理。', trump: false, tags: ['maintenance'] },
+            {
+              code: '8.7',
+              name: '免責（8.7.4 審查核可不免責 / 8.7.6 展延再逾期無上限）',
+              detail: '• 8.7.4：甲方審查、查驗、測試或核可並不免除乙方依契約應負之任何責任。\n• 8.7.6：因可歸責事由展延履約期限者，每雙週須提報交運進度，展延期內仍計逾期違約金；若屆期再次逾期，累進計罰上限「不受逾期品項價款 20% 之限制」，作為懲罰性損害賠償。',
+              trump: true,
+              tags: ['trump', 'penalty'],
+            },
+          ],
+        },
+        {
+          num: '第 9 節',
+          title: '工作委託、品管及驗收',
+          hasTrump: false,
+          tags: ['maintenance', 'pricing'],
+          clauses: [
+            { code: '9.1', name: '品質計畫', detail: '須涵蓋品質政策、組織、檢驗試驗、內部稽核、修製簽證及「故障趨勢/可靠度/維護度分析」等 10 大要項，甲方得隨時要求改正。', trump: false, tags: ['maintenance'] },
+            { code: '9.2', name: '工作委託程序', detail: '替代性工作（計修/非計修、修護業務、TCP/CIP、裝機零附件）以 BLIMS 發工免簽工委單；額外工作以書面開立工委單，乙方應於接獲通知次日起 30 日內提供報價書；簽署後拒不執行依 17.7.1.L 計罰。逾新品價 65% 須報甲方代理人專案核准。', trump: false, tags: ['maintenance', 'pricing'] },
+            { code: '9.3', name: '工作之執行', detail: '須切實於電腦系統登錄工時與裝用器材，並依甲方要求時限完成。', trump: false, tags: ['maintenance'] },
+            { code: '9.4', name: '工作之提出與驗收', detail: '於 BLIMS 完成簽證及品管檢驗簽證視同完工；修理單價（含處理費）逾新品價（含加價）65% 者，甲方得要求對國內承修分包商進行工時考計；每批次驗收總次數以 2 次為限（含複驗），達 2 次不合格依第 17.7 條辦理。', trump: false, tags: ['maintenance', 'pricing', 'penalty'] },
+          ],
+        },
+        {
+          num: '第 10 節',
+          title: '保固責任',
+          hasTrump: true,
+          tags: ['trump', 'maintenance', 'penalty'],
+          clauses: [
+            {
+              code: '10.1',
+              name: '保固責任與保固期',
+              detail: '• 機體/零附件翻修：驗收合格次日起 1 年或 300 飛行小時（先屆為準）。\n• 性能提昇：1 年。\n• 採購新品：2 年或 1,000 飛行小時（先屆為準）。\n• 保底保護：裝用時原廠餘期不滿 30 日者，乙方至少負 30 日保固。\n• 隱藏性瑕疵：自驗收合格次日起長達 5 年。\n• 保固責任不因契約屆滿或終止而結束。',
+              trump: true,
+              tags: ['trump', 'maintenance'],
+            },
+            {
+              code: '10.2',
+              name: '保固執行方式（重複故障最終認定權歸空軍司令部）',
+              detail: '連續飛行 5 架次內重複故障，可歸責乙方者人工、器材與試車/試飛燃油費全數自負不得計價，逾期修復每日按工委單價 0.1% 計罰；是否構成重複故障有爭議時，由甲方管制單位（空軍司令部）作最終認定。保固期事故屬乙方責任得沒收履保金並解約求償。',
+              trump: true,
+              tags: ['trump', 'maintenance', 'penalty'],
+            },
+            { code: '10.3', name: '保固期之計算', detail: '發生故障日起暫停計算保固期，再維修工作期間及往返在途時間均不列計，於修復驗收合格次日起相對延長。', trump: false, tags: ['maintenance'] },
+            { code: '10.4', name: '損害與事故鑑定', detail: '可歸責乙方致主件或系統件受損須由獨立第三人鑑定時，鑑定相關費用應先由乙方全額支付，僅於確認歸責甲方時始依比例分擔。', trump: true, tags: ['trump', 'maintenance', 'pricing'] },
+          ],
+        },
+        {
+          num: '第 11 節',
+          title: '計價與付款',
+          hasTrump: true,
+          tags: ['trump', 'pricing', 'readiness', 'penalty'],
+          clauses: [
+            {
+              code: '11.1',
+              name: '價格（裝機計價 / NT$90 萬上限 / 免稅 25 日 / 匯率自負）',
+              detail: '• 替代性修護零附件採「裝機完工計價」。\n• 內/外購每單項器材（同工委單同料號）加價銷售金額上限為 NT$90 萬元。\n• 申辦免稅須於簽約/工委單下達後 25 日內書面通知甲方憑辦，逾期衍生稅捐全由乙方自負。\n• 外幣採購匯率以訂單前 1 工作日臺銀即期賣出收盤價計，匯差風險乙方自負。\n• 平時加班費甲方不負擔。',
+              trump: true,
+              tags: ['trump', 'pricing'],
+            },
+            { code: '11.2', name: '付款', detail: '甲方有權將乙方應負擔之支援費、追繳款、溢付款或罰款逕自應付價款中扣抵；請款配合甲方預算期程，乙方不得主張付款遲延責任。', trump: false, tags: ['pricing'] },
+            { code: '11.3', name: '價格計算機制之調整', detail: '規範特定條件下計價機制調整之依據與程序。', trump: false, tags: ['pricing'] },
+            {
+              code: '11.4',
+              name: '價格查驗（逾 10% 國際詢價 / 浮報重罰 3 倍）',
+              detail: '若查驗發現乙方報價高於市場合理優惠價逾 10%，甲方得啟動國際詢價；若確認買貴或浮報，除扣回價差外，依第 17.7.1.F 條處以該項目當年度已支付採購總價「3 倍」之懲罰性違約金，不實或詐欺並得解約移送法辦。',
+              trump: true,
+              tags: ['trump', 'pricing', 'penalty'],
+            },
+            {
+              code: '11.5',
+              name: '實際飛訓時數不足之委託價款扣減基準',
+              detail: '臺東與岡山兩基地合計年度實際飛訓時數低於基準（113 下半年 3,842 小時、114 年 10,292 小時、115 年 11,718 小時）時，每減少 1 個飛訓小時扣減 NT$44,938，逕自最近一期價款扣減。',
+              trump: true,
+              tags: ['trump', 'readiness', 'pricing', 'penalty'],
+            },
+          ],
+        },
+        {
+          num: '第 12 節',
+          title: '變更',
+          hasTrump: false,
+          tags: ['maintenance'],
+          clauses: [
+            { code: '12.1', name: '契約變更', detail: '應經雙方同意作成書面並由有權代表簽章始生效力；甲方得就修約要求另提擔保。', trump: false, tags: ['maintenance'] },
+            { code: '12.2', name: '建議改良', detail: '遇商源消失或維修不符效益時，乙方得提替代規格或構型改良建議供甲方審核。', trump: false, tags: ['maintenance'] },
+            { code: '12.3', name: '法令變更', detail: '因相關法令變更影響履約時之處理原則。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+        {
+          num: '第 13 節',
+          title: '經營期限屆滿時財產移轉',
+          hasTrump: false,
+          tags: ['maintenance', 'security'],
+          clauses: [
+            { code: '13.1', name: '經營期限屆滿之處理', detail: '期滿應依清冊完好返還甲方所有移交與更新之廠區資產；本條返還義務已納入法院公證逕付強制執行範圍。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+        {
+          num: '第 14 節',
+          title: '本契約提前終止財產移轉',
+          hasTrump: false,
+          tags: ['maintenance', 'penalty'],
+          clauses: [
+            { code: '14.1', name: '期前終止之處理', detail: '契約提前終止時之資產清點返還、未完工工單接續與結算機制；返還資產義務納入法院公證強制執行。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+        {
+          num: '第 15 節',
+          title: '戰備動員',
+          hasTrump: false,
+          tags: ['readiness', 'maintenance'],
+          clauses: [
+            { code: '15.1', name: '經常戰備', detail: '乙方員工勞務契約應載明「須配合戰備需求」，並配合各項演訓與災害防救。', trump: false, tags: ['readiness'] },
+            { code: '15.2', name: '緊急切入工作', detail: '戰備緊急需求時須優先切入辦理修護作業。', trump: false, tags: ['readiness'] },
+            { code: '15.3', name: '緊急備料及調度', detail: '配合國防急需辦理緊急器材備料與調度支援。', trump: false, tags: ['readiness'] },
+            { code: '15.4', name: '徵召充員（辦理國防工業緩召）', detail: '協助關鍵技勤人員辦理國防工業緩召，確保戰時修護人力不中斷。', trump: false, tags: ['readiness'] },
+            { code: '15.5', name: '緊急措施之配合與補償', detail: '依全民防衛動員準備法及民力徵用相關法令辦理配合與補償。', trump: false, tags: ['readiness'] },
+            { code: '15.6', name: '生產轉換作業', detail: '乙方應於每年 11 月 30 日前提送「動員生產轉換計畫」送審。', trump: false, tags: ['readiness'] },
+            { code: '15.7', name: '戰時及緊急狀況時之維修工作', detail: '簽約日次日起 60 日內須提送「後勤支援計畫」，全力支援戰時修護。', trump: false, tags: ['readiness'] },
+          ],
+        },
+        {
+          num: '第 16 節',
+          title: '不可抗力',
+          hasTrump: false,
+          tags: ['readiness', 'maintenance'],
+          clauses: [
+            { code: '16.1', name: '不可抗力情事', detail: '定義天災、戰爭等不可抗力之範圍（需配合 24 小時全時待命防災保護甲方資產）。', trump: false, tags: ['readiness'] },
+            { code: '16.2', name: '不可抗力通知（14 日內書面檢證）', detail: '主張不可抗力者須於 14 日內以書面檢具具體事證通知甲方使用單位審查，逾期不得主張免責。', trump: false, tags: ['readiness'] },
+            { code: '16.3', name: '協商處理方案', detail: '經甲方審查認定後，雙方協商展延或善後方案。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+        {
+          num: '第 17 節',
+          title: '契約之解除、終止與罰則',
+          hasTrump: true,
+          tags: ['trump', 'penalty', 'pricing'],
+          clauses: [
+            { code: '17.1', name: '因便利而解除或終止', detail: '甲方因政策或便利考量，得於 60 日前以書面通知乙方解除或終止契約之一部或全部。', trump: true, tags: ['trump'] },
+            { code: '17.2', name: '甲方解除或終止', detail: '乙方有轉包、陸資/陸製品、重大違約、逾期未改正、虛報不實或飛安重大責任時，甲方得逕行解除或終止契約並沒收履保金。', trump: true, tags: ['trump', 'penalty'] },
+            { code: '17.3', name: '乙方終止', detail: '極嚴格門檻：僅於甲方無正當理由逾期付款逾 90 日，且經乙方書面催告後 30 日內仍未給付時，乙方始得終止契約。', trump: true, tags: ['trump', 'pricing'] },
+            { code: '17.4', name: '解除或終止之效力', detail: '明定解除或終止後之損害賠償、結算及沒收保證金效力。', trump: false, tags: ['penalty'] },
+            { code: '17.5', name: '個別工作委託單之解除與終止', detail: '甲方得針對單一違約或無需求之工委單獨立解除或終止。', trump: false, tags: ['penalty'] },
+            { code: '17.6', name: '併同終止', detail: '主契約終止時，附屬租賃支援規範及相關工委單之併同處理機制。', trump: false, tags: ['penalty'] },
+            {
+              code: '17.7',
+              name: '違約金（完整懲罰性與逾期違約金條款）',
+              detail: '包含人為疏失（17.7.1.D 罰 5 萬＋雙重罰）、保固拒修（17.7.1.E）、價格浮報（17.7.1.F 罰 3 倍）、違反甲方要求/資安（17.7.1.G 罰 2 萬連續罰）、週檢特檢落後（17.7.1.H 每日 0.1%）、不當言論（17.7.1.J 當年度總價 0.1%）、拒簽執行工委單（17.7.1.L）、偽造不實報價（17.7.1.O 罰 2 萬＋解約法辦）等，詳見分頁 4 速查表。',
+              trump: true,
+              tags: ['trump', 'penalty'],
+            },
+          ],
+        },
+        {
+          num: '第 18 節',
+          title: '智慧財產權',
+          hasTrump: false,
+          tags: ['security'],
+          clauses: [
+            { code: '18.1', name: '智慧財產權', detail: '確保履約過程不侵害第三人智財權，涉訟或求償由乙方全責承擔並保障甲方免責；履約產出之技術資料依約歸屬或授權甲方使用。', trump: false, tags: ['security'] },
+          ],
+        },
+        {
+          num: '第 19 節',
+          title: '爭議解決',
+          hasTrump: true,
+          tags: ['trump', 'pricing', 'penalty'],
+          clauses: [
+            { code: '19.1', name: '未盡事宜磋商', detail: '雙方本於誠信原則先行協商解決。', trump: false, tags: ['maintenance'] },
+            { code: '19.2', name: '爭議處理', detail: '協商不成得循調解、申訴或訴訟途徑處理。', trump: false, tags: ['maintenance'] },
+            { code: '19.3', name: '受理機關', detail: '行政院公共工程委員會採購申訴審議委員會。', trump: false, tags: ['maintenance'] },
+            { code: '19.4', name: '管轄法院', detail: '合意以「臺灣臺北地方法院」為第一審管轄法院。', trump: false, tags: ['security'] },
+            { code: '19.5', name: '準據法', detail: '以中華民國法律為準據法。', trump: false, tags: ['security'] },
+            { code: '19.6', name: '費用負擔', detail: '可歸責乙方致生爭議造成甲方額外負擔及訴訟費用由乙方負擔；敗訴方給付金額須加計年息 5% 法定利息。', trump: false, tags: ['pricing', 'penalty'] },
+            {
+              code: '19.7',
+              name: '繼續履行（爭議期間乙方禁停工、甲方得暫停驗收付款）',
+              detail: '發生履約爭議時，乙方絕對不得停止履行本契約工作（否則負戰備與損害賠償責任），但甲方針對爭議部分擁有「暫停驗收與付款」之單方權利。',
+              trump: true,
+              tags: ['trump', 'readiness', 'pricing'],
+            },
+          ],
+        },
+        {
+          num: '第 20 節',
+          title: '其他',
+          hasTrump: true,
+          tags: ['trump', 'security', 'penalty', 'maintenance'],
+          clauses: [
+            { code: '20.1', name: '契約效力', detail: '部分條款無效不影響其餘條款之效力。', trump: false, tags: ['security'] },
+            { code: '20.2', name: '契約移轉與所有權變更', detail: '未經甲方同意不得移轉契約權利義務；股權變動有國安或陸資之虞得終止契約。', trump: false, tags: ['security'] },
+            {
+              code: '20.3',
+              name: '公證（違約金與返還資產逕付強制執行）',
+              detail: '附錄 E 租賃違約金、第 13/14 節應返還之全部廠區資產、以及第 17.7 條所定之違約金，均於公證書載明「得逕受強制執行」，廠商賴帳時軍方無須歷經漫長訴訟即可直接聲請強制執行。',
+              trump: true,
+              tags: ['trump', 'penalty'],
+            },
+            { code: '20.4', name: '佣金', detail: '嚴禁任何賄賂、回扣、仲介費或不正利益。', trump: false, tags: ['security'] },
+            { code: '20.5', name: '保密義務', detail: '全體履約人員須簽署保密切結書、配合國防科技工業合作廠商安全調查（涉密工項名冊更新）；嚴禁擅自拍攝營區設施或對媒體發言；履約終止 10 日內清冊交回保密資料不得留存。', trump: true, tags: ['trump', 'security'] },
+            {
+              code: '20.6',
+              name: '飛安事件調查（空軍司令部判定權）',
+              detail: '依空軍飛安教範認定事故等級，乙方須配合失事調查委員會成立修護調查小組；雙方對調查結果有爭議時，由空軍司令部（甲方管制單位）行使判定權。',
+              trump: true,
+              tags: ['trump', 'maintenance', 'readiness'],
+            },
+            { code: '20.7', name: '通知（拒收發文第 10 日視為送達）', detail: '書面通知若遭乙方拒收或無法投遞，自甲方發文日起第 10 日即視為已合法送達，防止廠商藉拒收公文拖延時效。', trump: true, tags: ['trump'] },
+            { code: '20.8', name: '契約份數', detail: '正副本份數及分存規定。', trump: false, tags: ['maintenance'] },
+          ],
+        },
+      ];
+
+      // 分頁 3：附錄 F 甲方要求（四大類、18 項作業程序）
+      const APPENDIX_F_DATA = [
+        {
+          catId: 'ops',
+          catName: '一、機務修護與戰備作業類',
+          catColor: 'bg-sky-900',
+          badgeColor: 'bg-sky-100 text-sky-900',
+          items: [
+            {
+              title: '計畫性修護作業程序',
+              points: '規範月/週/日修護計畫、時限技令（TCTO）、定更件、週檢進站排程、AFTO 349A 表填製及 BLIMS 工單簽銷流程。',
+              tags: ['maintenance', 'readiness'],
+            },
+            {
+              title: '非計畫性修護作業程序',
+              points: '規範飛前/中/後檢查缺點、地面與空中失效發工（MDC/ODC）、每日 0600 妥善機數提報及停機線裝備勤務支援派遣。',
+              tags: ['maintenance', 'readiness'],
+            },
+            {
+              title: '飛行個人裝備（個裝）修護作業程序',
+              points: '規範飛行員個人裝備之長天期（40 天以上）週檢、非計畫性修護及定更件管制（IIT/MAL/MDC 資訊模組登錄）。',
+              tags: ['maintenance'],
+            },
+            {
+              title: '外場搶修支援作業程序',
+              points: '規範 AJT 於岡山及臺東基地以外區域故障無法返場時，搶修小組派遣、機工具運補及外場器材帳務處理。',
+              tags: ['maintenance', 'readiness'],
+            },
+            {
+              title: '專業修護支援作業程序',
+              points: '超出 O、I/L 契約能量須由本軍 D/L（一、三指部）支援，或重大場修、重複故障、飛危檢修疑義申請鑑定支援之程序（填製 CAFM-603 申請單、CAFM-0011 工作報告）。',
+              tags: ['maintenance'],
+            },
+            {
+              title: '戰備防颱作業程序',
+              points: '規範戰備防颱狀況發布後之飛機、棚廠大門防風拉桿與重要地面裝備疏散及 24 小時全時待命防災作業。',
+              tags: ['readiness'],
+            },
+            {
+              title: '平時接管作業程序',
+              points: '合約商營運不善、天災或影響國防戰力重大情事發生時，本軍依國防部科技工業機構委託經營管理辦法執行緊急接管，確保軍需不斷鏈。',
+              tags: ['trump', 'readiness', 'penalty'],
+              trump: true,
+            },
+          ],
+        },
+        {
+          catId: 'qa',
+          catName: '二、品質管制、飛安與技令類',
+          catColor: 'bg-amber-800',
+          badgeColor: 'bg-amber-100 text-amber-900',
+          items: [
+            {
+              title: '重複故障管制作業程序',
+              points: '連續飛行 5 架次內復發相同缺點即納管；依復發次數召開第 1~4 次分級改正會議（最高至指揮官主持），填報 CAFM 3135 / 4034 / 3136 表單，須試飛/滑驗證後連續 5 架次無復發始解管。非真正肇因之誤換器材與人工一律不予計價。',
+              tags: ['trump', 'maintenance', 'pricing', 'penalty'],
+              trump: true,
+            },
+            {
+              title: '飛危（飛安）事件調查作業程序',
+              points: '區分「重大飛危事件（一、二、三級）」與「一般飛危事件（四級、飛安通報、空中失效）」。須於 2 日內完成靜動態檢試初判；飛安/超速/超 G/重落地事件須於接獲通知後 24 小時內將 ACSMU 檔案傳送原廠，原廠 3 日內提送研析與建議作為。',
+              tags: ['trump', 'maintenance', 'readiness'],
+              trump: true,
+            },
+            {
+              title: '技令管理與稽核作業程序',
+              points: '依 CAF 00-5-22 辦理。中、英文版技令併存時「一律以英文版技令為修護依據」，中文版僅供參考，不得以中文版未更新規避修護疏失；合約商須主動查詢系統最新技令，不得以未收紙本為由延誤。',
+              tags: ['trump', 'maintenance'],
+              trump: true,
+            },
+            {
+              title: '保固洽賠作業規定',
+              points: '保固件送修須於 5 個工作天內以備忘錄通報合管科；若拒不履約或經存證信函通知 3 日內未運回修復，甲方得逕行招商維修並由乙方負擔全額費用。送修逾期每日罰 0.1%，達 20% 上限須「退回全額修理價款」並得解除工委單及請求懲罰性違約金。',
+              tags: ['trump', 'maintenance', 'penalty', 'pricing'],
+              trump: true,
+            },
+          ],
+        },
+        {
+          catId: 'supply',
+          catName: '三、補給、計價與稽核監工類',
+          catColor: 'bg-emerald-900',
+          badgeColor: 'bg-emerald-100 text-emerald-900',
+          items: [
+            {
+              title: '器材支援管理作業程序',
+              points: '合管科長律定可修件合理總量；有效資產低於【總機數×單機量×20%】啟動週轉件籌補；修理報價未逾新品 65%（含）逕行修復。明定新品單價 5 順位參考來源：(1)原廠價目冊 → (2)現貨市場訪價 → (3)美軍光碟 → (4)國軍物料主檔 RIZ → (5)近 3 次採購紀錄。',
+              tags: ['pricing', 'maintenance'],
+            },
+            {
+              title: '計價及付款作業程序',
+              points: '規範勇案固定價款、裝機計價、工委單計價、憑證查驗、扣款抵銷與請款核銷作業流程。',
+              tags: ['pricing'],
+            },
+            {
+              title: '器材委修（購）作業程序',
+              points: '明定工委單格式（附表 1，保固 12 個月或 300 飛行小時）與指定文件追蹤表（附表 2）。未能提出採購原始憑證者，以過往最低價「打 7 折計價且不列計加價與處理費」；未計價品項請款請求權自可行使起算「2 年」消滅，逾期不予計價。',
+              tags: ['trump', 'pricing', 'penalty'],
+              trump: true,
+            },
+            {
+              title: '國內委修器材訪廠作業程序',
+              points: '針對國內委修器材事後稽查及保固件裝機故障，合管科會同合約商赴分包承修商實地訪廠，逐項核對技令、設施、承修能力與維修工時。',
+              tags: ['maintenance', 'pricing'],
+            },
+            {
+              title: '履約稽核監工作業程序',
+              points: '規範軍方履約人員每日/每週/每月稽核監工要項，涵蓋機務類、1377 爆材管理類、補給類、手工具及裝備類、價格查驗類、契約管理類、設施維保類共 7 大類每月稽核紀錄表。',
+              tags: ['maintenance', 'pricing'],
+            },
+            {
+              title: '工時考計作業程序',
+              points: '針對高工時、高單價、高交修量（週檢）品項抽樣考計；考計前 3 工作日須通知甲方；年度結束 30 日內提送全年度工時資料，工時效率逾 110% 或低於 90% 須提出合理差異說明。',
+              tags: ['pricing', 'maintenance'],
+            },
+          ],
+        },
+        {
+          catId: 'sec',
+          catName: '四、資安與保密管制類',
+          catColor: 'bg-indigo-900',
+          badgeColor: 'bg-indigo-100 text-indigo-900',
+          items: [
+            {
+              title: '通資安全與營區門禁保密規定',
+              points: '嚴格執行修管課智慧型手機 MDM 管制區域圖（禁照相、錄影、熱點分享、搭接軍網）；建置移動式儲存媒體管制清冊與借用/歸還登記簿；落實攜帶通資裝備與文書資料出入營區三聯單查驗。違規經認定屬實，依第 17.7.1.G 條每次處 NT$2 萬元懲罰性違約金且得連續處罰。',
+              tags: ['trump', 'security', 'penalty'],
+              trump: true,
+            },
+          ],
+        },
+      ];
+
+      // 分頁 4：甲方高威懾力罰則速查表
+      const PENALTY_TABLE_DATA = [
+        {
+          code: '17.7.1.D',
+          type: '人為疏失致飛機/裝備損壞或影響妥善',
+          fine: '每次計罰 NT$50,000＋妥善率未達標雙重計罰',
+          effect: '若衍生全機隊特別檢查（特檢），所需一切人工與器材費用均由乙方全額自行負擔，不得計價。',
+          severity: 'high',
+          tags: ['trump', 'penalty', 'maintenance', 'readiness'],
+        },
+        {
+          code: '17.7.1.F / 11.4.2',
+          type: '價格查驗浮報、買貴（高於市場優惠價）',
+          fine: '扣回價差＋該項目當年度已支付採購總價「3 倍」懲罰性違約金',
+          effect: '報價逾合理價 10% 即啟動國際詢價；違約金經法院公證得逕付強制執行，情節重大得解約。',
+          severity: 'critical',
+          tags: ['trump', 'penalty', 'pricing'],
+        },
+        {
+          code: '17.7.1.G',
+          type: '違反附錄 F《甲方要求》、通資安、MDM 手機管制或保密規定',
+          fine: '每次計罰 NT$20,000 懲罰性違約金',
+          effect: '「得按次連續處罰」至改善為止；搭配第 8.5 條限期至多 14 日指示改正，逾期軍方代辦並扣款。',
+          severity: 'high',
+          tags: ['trump', 'penalty', 'security'],
+        },
+        {
+          code: '17.7.1.H',
+          type: '週檢、特檢或計畫性修護進度落後',
+          fine: '每逾 1 日按該項/對應價款千分之一（0.1%）計罰',
+          effect: '以日曆天計算，併同影響機隊 73% 妥善率基準考核。',
+          severity: 'medium',
+          tags: ['penalty', 'readiness', 'maintenance'],
+        },
+        {
+          code: '17.7.1.J',
+          type: '未經許可對媒體發言或發表損害軍譽不當言論',
+          fine: '當年度契約總價千分之一（0.1%）懲罰性賠償',
+          effect: '併同違反第 20.5.14 條保密義務追究法律與損害賠償責任。',
+          severity: 'high',
+          tags: ['trump', 'penalty', 'security'],
+        },
+        {
+          code: '17.7.1.O',
+          type: '偽造、變造單據或不實報價請款',
+          fine: '每次計罰 NT$20,000＋追繳溢領款項',
+          effect: '甲方得逕行終止或解除契約、沒收履約保證金，涉詐欺違法者移送司法機關法辦。',
+          severity: 'critical',
+          tags: ['trump', 'penalty', 'pricing', 'security'],
+        },
+        {
+          code: '17.7.1.E / 保固規定',
+          type: '保固件逾期修復或拒不履行保固責任',
+          fine: '每逾 1 日按修理價 0.1% 計罰；拒修處懲罰性違約金',
+          effect: '逾期違約金達 20% 上限時「須退回全額修理價款」，甲方得終止工委單並逕行招商代修，額外費用全由乙方支付。',
+          severity: 'high',
+          tags: ['trump', 'penalty', 'maintenance'],
+        },
+        {
+          code: '8.7.6',
+          type: '因可歸責事由展延交期後再次逾期',
+          fine: '展延期內照計每日逾期違約金；屆期再逾期無上限累罰',
+          effect: '明文排除「逾期品項價款 20% 上限」保護，作為懲罰性損害賠償，且每雙週須提報交運進度。',
+          severity: 'critical',
+          tags: ['trump', 'penalty'],
+        },
+        {
+          code: '11.5',
+          type: '年度實際總飛訓時數未達基準（臺東＋岡山）',
+          fine: '每短少 1 個飛訓小時扣減 NT$44,938',
+          effect: '基準：113下 3,842h / 114年 10,292h / 115年 11,718h；逕自最近一期應付價款扣減。',
+          severity: 'high',
+          tags: ['trump', 'penalty', 'readiness', 'pricing'],
+        },
+        {
+          code: '17.7.1.L',
+          type: '工作委託單經簽署生效後拒不執行',
+          fine: '依約計罰懲罰性違約金並得解除該工委單',
+          effect: '甲方得另行委託第三人辦理，價差及額外損失由乙方賠償。',
+          severity: 'medium',
+          tags: ['penalty', 'maintenance'],
+        },
+      ];
+
+      // 分頁 5：國防部內購勞務採購契約通用條款 18 條 + 7 附屬文件
+      const GENERAL_TERMS = [
+        { num: '第一條', name: '契約文件及效力', note: '採購計畫清單規格優於其他招標文件；意思表示以正體中文書面為原則。' },
+        { num: '第二條', name: '履約標的', note: '廠商應給付之標的及工作事項規範。' },
+        { num: '第三條', name: '契約價金之給付', note: '總價包含完成契約所需全部材料、人工、機具、設備與必要費用。' },
+        { num: '第四條', name: '契約價金之調整', note: '法定稅捐、規費或契約變更之價金調整原則。' },
+        { num: '第五條', name: '契約價金之給付條件', note: '第 10 款：違約金、損害賠償、溢領或未完全履約，機關得逕自應付價金或保證金扣抵。' },
+        { num: '第六條', name: '稅捐', note: '含免稅申辦及相關稅賦歸屬規定。' },
+        { num: '第七條', name: '履約期限', note: '履約起迄、日曆天計算與展延原則。' },
+        { num: '第八條', name: '履約管理', note: '含派駐勞工權益、人員管理、資料提送與協力廠商管制。' },
+        { num: '第九條', name: '履約標的品管', note: '機關得不預告隨時派員檢查稽核，廠商不得拒絕；機關提供財物收受後滅失損壞由廠商負責。' },
+        { num: '第十條', name: '保險', note: '保險種類、保額、受益人及未投保責任。' },
+        { num: '第十一條', name: '保證金', note: '履約保證金、保固保證金之繳納、發還與不予發還（沒收）事由。' },
+        { num: '第十二條', name: '驗收', note: '初驗、驗收、限期改善及減價收受規定。' },
+        { num: '第十三條', name: '遲延履約', note: '逾期違約金計算方式與不可歸責事由認定。' },
+        {
+          num: '第十四條',
+          name: '權利及責任',
+          note: '★第 10 款第 3 目：廠商因「故意或重大過失」所致之損害賠償，不受契約價金總額上限之限制。',
+          highlight: true,
+        },
+        { num: '第十五條', name: '契約變更及轉讓', note: '機關通知變更權限及禁止債權轉讓原則。' },
+        { num: '第十六條', name: '契約終止、解除及暫停執行', note: '終止解除事由、暫停執行及結算處置。' },
+        { num: '第十七條', name: '爭議處理', note: '調解、仲裁及訴訟程序原則。' },
+        { num: '第十八條', name: '其他', note: '個資保護、保密與未盡事宜適用法令。' },
+      ];
+
+      const GENERAL_ATTACHMENTS = [
+        '禁用大陸地區、香港、澳門產製品切結書',
+        '保證（固）書（軍品財物勞務保證書）',
+        '廠商費款劃撥入帳委託書',
+        '機關處置廠商積欠派駐勞工薪資作業程序',
+        '保密切結書',
+        '保密同意書',
+        '「洩密行為所應負擔之法律責任」相關法令摘要',
+      ];
+
+      // 分頁 5：附錄 F 附表 2 契約指定文件送審追蹤表
+      const SUBMITTAL_DOCS = [
+        { doc: '器材裝用清單、請款清單', clause: '契約本文 11.2.2', timing: '每月 5 日內', cycle: 'monthly' },
+        { doc: '飛機及發動機結構壽命追蹤及服役資料收集', clause: '工作範圍', timing: '每月 5 日前', cycle: 'monthly' },
+        { doc: '移轉器材耗用清冊、補給管理分析月報', clause: '契約本文 8.3.4', timing: '每月 10 日內', cycle: 'monthly' },
+        { doc: '契約額度管制表（分年分月支用與可用額度統計）', clause: '契約本文 8.3.5', timing: '當月 10 日前（異動再報）', cycle: 'monthly' },
+        { doc: '專案管理綜合成果月報（含延遲工作檢討）', clause: '工作範圍', timing: '每月 10 日內', cycle: 'monthly' },
+        { doc: '修護品管統計分析月報', clause: '工作範圍', timing: '每月 10 日前', cycle: 'monthly' },
+        { doc: '飛修、附件、地裝工時月報表', clause: '附錄 F 附表 2', timing: '次月 10 日前', cycle: 'monthly' },
+        { doc: '構型管制表（時限技令管制表）', clause: '工作範圍', timing: '每月提送', cycle: 'monthly' },
+        { doc: '違約 / 計罰統計表', clause: '附錄 F 附表 2', timing: '每月提送', cycle: 'monthly' },
+        { doc: '系統維護資料綜整表（ACSMU 下載與有效率分析）', clause: '工作範圍 貳、十二', timing: '每月 30 日前完成前月分析', cycle: 'monthly' },
+        { doc: '保固品項統計檔案（含工委單及裝機計價）', clause: '附錄 F 保固規定', timing: '次月第 5 個工作天前', cycle: 'monthly' },
+        { doc: '物料潛在停產零件（DMS）清冊及建議方案報告', clause: '工作範圍', timing: '每季提送', cycle: 'quarterly' },
+        { doc: '財務報告書影本（會計師簽證）＆ 專案損益表影本', clause: '契約本文 8.3.1', timing: '每年 1 月 31 日及 7 月 31 日前', cycle: 'semiannual' },
+        { doc: '衛星廠商（分包商）清冊資料', clause: '契約本文 3.3.3.C', timing: '每年 6 月 30 日及 12 月 30 日前', cycle: 'semiannual' },
+        { doc: '可用件及報廢件清冊（除帳工作）', clause: '工作範圍 貳、十六', timing: '每半年提送', cycle: 'semiannual' },
+        { doc: '實際總飛訓時數統計資料（臺東＋岡山）', clause: '契約本文 11.5', timing: '每年 1 月 15 日前', cycle: 'annual' },
+        { doc: '經營計畫書年度更新', clause: '契約本文 2.3.2', timing: '每年 1 月份更新（初版決標次日起 60 日內）', cycle: 'annual' },
+        { doc: '年度工時考計計畫及結果（效率 >110% 或 <90% 說明）', clause: '契約本文 3.2.27 / 工作範圍', timing: '年度結束後 30 日內', cycle: 'annual' },
+        { doc: '年終工作報告、最新資產目錄及單價逾 10 萬詢價紀錄', clause: '契約本文 8.3.1 / 8.3.5', timing: '會計年度結束後 90 日內', cycle: 'annual' },
+        { doc: '動員生產轉換計畫', clause: '契約本文 15.6', timing: '每年 11 月 30 日前', cycle: 'annual' },
+        { doc: '包裝、搬運、儲存及運輸計畫與交貨程序', clause: '契約本文 3.2.11 / 工作範圍', timing: '每年 12 月 25 日前（正式營運前初版）', cycle: 'annual' },
+        { doc: '材料標準檔及修製計畫等資料', clause: '工作範圍', timing: '每年配合年度備料作業提供', cycle: 'annual' },
+        { doc: '履約保證金', clause: '契約本文 6.2', timing: '接獲決標通知次日起 30 日內', cycle: 'event' },
+        { doc: '品質計畫（及後續每年年度品質稽核計畫）', clause: '契約本文 2.3.2 / 9.1.2', timing: '簽約日次日起 30 日內', cycle: 'event' },
+        { doc: '後勤支援計畫', clause: '契約本文 15.7.2', timing: '簽約日次日起 60 日內（異動再報）', cycle: 'event' },
+        { doc: '保險計畫及各類保單', clause: '契約本文 7.1.4', timing: '正式營運日前（異動 30 日內再報）', cycle: 'event' },
+        { doc: '人員名冊（及異動報備）', clause: '契約本文 2.3.3', timing: '正式營運日前（異動 14 日內報備）', cycle: 'event' },
+        { doc: '乙方章程、組織規程修改及董監事變動', clause: '契約本文 8.3.2', timing: '主管機關核准後 14 日內', cycle: 'event' },
+        { doc: '免稅申請資料（進口/購置軍用物品）', clause: '契約本文 11.1.7.D', timing: '簽約/工委單下達或同意日起 25 日內', cycle: 'event' },
+        { doc: '安全調查名冊及人員安全調查表', clause: '契約本文 20.5.17', timing: '視需要適時更新', cycle: 'event' },
+        { doc: 'PQDR、妥適報告、契約變更統計表、擴整建計畫', clause: '工作範圍 / 2.2.5', timing: '視需求 / 會議前提送', cycle: 'event' },
+      ];
+
+      /* ============================================================
+         2. 狀態管理與輔助函式
+         ============================================================ */
+      let currentTab = 'tab-architecture';
+      let currentTag = 'all';
+      let currentSearch = '';
+      let currentFCat = 'all';
+      let currentSubmittalCycle = 'all';
+
+      // HTML 跳脫防 XSS
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 關鍵字高亮
+      function highlightText(text, query) {
+        const safeText = escapeHtml(text);
+        if (!query) return safeText;
+        const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${escapedQuery})`, 'gi');
+        return safeText.replace(regex, '<mark class="hl">$1</mark>');
+      }
+
+      // 千分位金額格式
+      function formatCurrency(num) {
+        const rounded = Math.round(num);
+        return 'NT$' + rounded.toLocaleString('zh-TW');
+      }
+
+      // 顯示 Toast（嚴禁使用 alert）
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        const text = document.getElementById('toastMessage');
+        text.textContent = msg;
+        box.classList.remove('hidden');
+        box.classList.add('toast-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+          box.classList.remove('toast-show');
+        }, 2200);
+      }
+
+      // 複製至剪貼簿（使用 execCommand 相容 iFrame）
+      function copyTextToClipboard(text, label) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(`已複製：${label}`);
+        } catch (err) {
+          showToast('複製失敗，請手動選取文字');
+        }
+      }
+
+      /* ============================================================
+         3. 各分頁渲染函式
+         ============================================================ */
+
+      // 渲染分頁 1：契約架構與優先順序
+      function renderArchitecture() {
+        const listEl = document.getElementById('hierarchyList');
+        listEl.innerHTML = CONTRACT_HIERARCHY.map((item) => {
+          const trumpBadge = item.trump
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">🛡️ 甲方重點</span>`
+            : '';
+          return `
+            <div class="flex items-start gap-3.5 p-3.5 rounded-xl border ${item.trump ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200 bg-slate-50/60'} hover:border-navy-600 transition">
+              <div class="shrink-0 w-8 h-8 rounded-lg ${item.rank <= 4 ? 'bg-navy-900 text-amber-300' : 'bg-slate-700 text-white'} font-extrabold text-sm flex items-center justify-center shadow-sm">
+                ${item.rank}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm font-extrabold text-slate-900">${escapeHtml(item.title)}</h3>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${escapeHtml(item.pages)}</span>
+                  ${trumpBadge}
+                </div>
+                <p class="mt-1 text-xs text-slate-600 leading-relaxed">${escapeHtml(item.summary)}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const authEl = document.getElementById('authorityCards');
+        authEl.innerHTML = AUTHORITY_ROLES.map((a) => `
+          <div class="p-3.5 rounded-xl border-l-4 ${a.color} border border-slate-200">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-navy-900">${escapeHtml(a.role)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${escapeHtml(a.badge)}</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(a.org)}</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(a.desc)}</p>
+          </div>
+        `).join('');
+      }
+
+      // 渲染分頁 2：附錄 D 20 節手風琴
+      function renderAppendixD(onlyTrump = false) {
+        const container = document.getElementById('appendixDContainer');
+        const filtered = onlyTrump
+          ? APPENDIX_D_SECTIONS.filter((s) => s.hasTrump)
+          : APPENDIX_D_SECTIONS;
+
+        container.innerHTML = filtered.map((sec, idx) => {
+          const isOpenByDefault = idx < 3; // 預設展開前 3 節方便閱讀
+          const clausesHtml = sec.clauses.map((c) => `
+            <div class="p-3.5 rounded-xl border ${c.trump ? 'border-amber-300 bg-amber-50/50' : 'border-slate-200 bg-slate-50/60'} flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-navy-900 text-white">${escapeHtml(c.code)}</span>
+                  <span class="text-sm font-bold text-slate-900">${escapeHtml(c.name)}</span>
+                  ${c.trump ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-200 text-amber-950">🛡️ 甲方王牌</span>' : ''}
+                </div>
+                <button
+                  type="button"
+                  class="copy-clause-btn text-[11px] font-semibold text-slate-500 hover:text-navy-900 px-2 py-1 rounded hover:bg-slate-200/70 transition"
+                  data-copy-title="附錄D 第${escapeHtml(c.code)}條 ${escapeHtml(c.name)}"
+                  data-copy-text="【附錄D 契約附加條款 第${escapeHtml(c.code)}條 ${escapeHtml(c.name)}】\n${escapeHtml(c.detail)}"
+                >
+                  複製條文
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(c.detail)}</p>
+            </div>
+          `).join('');
+
+          return `
+            <div class="accordion-item bg-white rounded-2xl shadow-sm border ${sec.hasTrump ? 'border-amber-300/80' : 'border-slate-200'} overflow-hidden ${isOpenByDefault ? 'accordion-open' : ''}">
+              <button
+                type="button"
+                class="accordion-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50 transition"
+                aria-expanded="${isOpenByDefault}"
+              >
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-amber-300 text-xs font-extrabold">${escapeHtml(sec.num)}</span>
+                  <span class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(sec.title)}</span>
+                  <span class="text-xs text-slate-500">（共 ${sec.clauses.length} 條）</span>
+                  ${sec.hasTrump ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">🛡️ 含甲方王牌</span>' : ''}
+                </div>
+                <svg class="accordion-chevron w-5 h-5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="accordion-body ${isOpenByDefault ? '' : 'hidden'} px-5 pb-5 pt-1 space-y-2.5 border-t border-slate-100">
+                ${clausesHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // 綁定手風琴展開收合
+        container.querySelectorAll('.accordion-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = btn.closest('.accordion-item');
+            const body = item.querySelector('.accordion-body');
+            const isHidden = body.classList.toggle('hidden');
+            item.classList.toggle('accordion-open', !isHidden);
+            btn.setAttribute('aria-expanded', String(!isHidden));
+          });
+        });
+
+        // 綁定複製按鈕
+        container.querySelectorAll('.copy-clause-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyTextToClipboard(btn.dataset.copyText, btn.dataset.copyTitle);
+          });
+        });
+      }
+
+      // 渲染分頁 3：附錄 F 甲方要求
+      function renderAppendixF(catFilter = 'all') {
+        const container = document.getElementById('appendixFContainer');
+        const categories = catFilter === 'all'
+          ? APPENDIX_F_DATA
+          : APPENDIX_F_DATA.filter((c) => c.catId === catFilter);
+
+        container.innerHTML = categories.map((cat) => `
+          <div class="space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-6 rounded-full ${cat.catColor}"></span>
+              <h3 class="text-base font-extrabold text-navy-900">${escapeHtml(cat.catName)}</h3>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${cat.badgeColor}">${cat.items.length} 項規定</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${cat.items.map((item) => `
+                <div class="bg-white rounded-2xl shadow-sm border ${item.trump ? 'border-amber-300' : 'border-slate-200'} p-4 sm:p-5 flex flex-col justify-between gap-3 hover:shadow-md transition">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(item.title)}</h4>
+                      ${item.trump ? '<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">🛡️ 甲方利器</span>' : ''}
+                    </div>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.points)}</p>
+                  </div>
+                  <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                    <span>附錄 F《甲方要求》｜違規依 17.7.1.G 連續罰 NT$2 萬</span>
+                    <button
+                      type="button"
+                      class="copy-f-btn font-semibold text-navy-700 hover:underline"
+                      data-copy-title="${escapeHtml(item.title)}"
+                      data-copy-text="【附錄F 甲方要求｜${escapeHtml(item.title)}】\n${escapeHtml(item.points)}"
+                    >
+                      複製要點
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.copy-f-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyTextToClipboard(btn.dataset.copyText, btn.dataset.copyTitle);
+          });
+        });
+      }
+
+      // 渲染分頁 4：罰則速查表
+      function renderPenaltyTable() {
+        const tbody = document.getElementById('penaltyTableBody');
+        tbody.innerHTML = PENALTY_TABLE_DATA.map((row) => {
+          const badgeCls =
+            row.severity === 'critical'
+              ? 'bg-red-700 text-white'
+              : row.severity === 'high'
+                ? 'bg-red-100 text-red-800 border border-red-300'
+                : 'bg-amber-100 text-amber-900 border border-amber-300';
+          return `
+            <tr class="hover:bg-red-50/40 transition">
+              <td class="px-4 py-3.5 align-top whitespace-nowrap">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${badgeCls}">${escapeHtml(row.code)}</span>
+              </td>
+              <td class="px-4 py-3.5 align-top font-bold text-slate-900 text-xs sm:text-sm">${escapeHtml(row.type)}</td>
+              <td class="px-4 py-3.5 align-top font-extrabold text-red-700 text-xs sm:text-sm">${escapeHtml(row.fine)}</td>
+              <td class="px-4 py-3.5 align-top text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(row.effect)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 渲染分頁 5：通用條款 & 送審文件追蹤表
+      function renderGeneralTerms() {
+        const listEl = document.getElementById('generalTermsList');
+        listEl.innerHTML = GENERAL_TERMS.map((t) => `
+          <div class="p-3 rounded-xl border ${t.highlight ? 'border-amber-400 bg-amber-50' : 'border-slate-200 bg-slate-50/70'}">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-bold">${escapeHtml(t.num)}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(t.name)}</span>
+            </div>
+            <p class="mt-1 text-xs ${t.highlight ? 'text-amber-950 font-semibold' : 'text-slate-600'} leading-relaxed">${escapeHtml(t.note)}</p>
+          </div>
+        `).join('');
+
+        const attEl = document.getElementById('generalAttachmentsList');
+        attEl.innerHTML = GENERAL_ATTACHMENTS.map((a, i) => `
+          <li class="flex items-center gap-2.5 p-2 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold text-[11px] flex items-center justify-center shrink-0">${i + 1}</span>
+            <span class="font-medium text-slate-800">${escapeHtml(a)}</span>
+          </li>
+        `).join('');
+      }
+
+      function renderSubmittals(cycle = 'all') {
+        const tbody = document.getElementById('submittalsTableBody');
+        const rows = cycle === 'all'
+          ? SUBMITTAL_DOCS
+          : SUBMITTAL_DOCS.filter((d) => d.cycle === cycle);
+
+        const cycleLabels = {
+          monthly: { text: '每月', cls: 'bg-sky-100 text-sky-900' },
+          quarterly: { text: '每季', cls: 'bg-indigo-100 text-indigo-900' },
+          semiannual: { text: '每半年', cls: 'bg-emerald-100 text-emerald-900' },
+          annual: { text: '每年', cls: 'bg-amber-100 text-amber-900' },
+          event: { text: '簽約/視需要', cls: 'bg-slate-200 text-slate-800' },
+        };
+
+        tbody.innerHTML = rows.map((r) => {
+          const badge = cycleLabels[r.cycle] || cycleLabels.event;
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="px-4 py-3 font-bold text-slate-900">${escapeHtml(r.doc)}</td>
+              <td class="px-4 py-3 text-slate-600 whitespace-nowrap font-medium">${escapeHtml(r.clause)}</td>
+              <td class="px-4 py-3 text-slate-800 font-semibold">${escapeHtml(r.timing)}</td>
+              <td class="px-4 py-3 text-center whitespace-nowrap">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badge.cls}">${badge.text}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      /* ============================================================
+         4. 兩個互動試算器邏輯
+         ============================================================ */
+
+      // 試算器 1：飛訓時數不足扣減
+      function updateFlightCalc() {
+        const baseHours = parseFloat(document.getElementById('calcFlightYear').value) || 0;
+        const actualHours = parseFloat(document.getElementById('calcActualHours').value);
+        const safeActual = isNaN(actualHours) || actualHours < 0 ? 0 : actualHours;
+
+        const shortfall = Math.max(0, baseHours - safeActual);
+        const deduction = shortfall * 44938;
+
+        document.getElementById('resFlightBase').textContent = `${baseHours.toLocaleString('zh-TW')} 小時`;
+        const shortEl = document.getElementById('resFlightShortfall');
+        const dedEl = document.getElementById('resFlightDeduction');
+
+        if (shortfall > 0) {
+          shortEl.textContent = `${shortfall.toLocaleString('zh-TW')} 小時`;
+          shortEl.className = 'text-red-600 font-extrabold';
+          dedEl.textContent = formatCurrency(deduction);
+          dedEl.className = 'text-2xl font-extrabold text-red-600';
+        } else {
+          shortEl.textContent = '0 小時（已達標）';
+          shortEl.className = 'text-emerald-700 font-extrabold';
+          dedEl.textContent = 'NT$0';
+          dedEl.className = 'text-2xl font-extrabold text-emerald-700';
+        }
+      }
+
+      // 試算器 2：逾期違約金與 20% 上限
+      function updatePenaltyCalc() {
+        const [rateStr, typeKey] = document.getElementById('calcPenaltyType').value.split('|');
+        const rate = parseFloat(rateStr) || 0.001;
+        const baseAmount = Math.max(0, parseFloat(document.getElementById('calcBaseAmount').value) || 0);
+        const days = Math.max(0, parseInt(document.getElementById('calcOverdueDays').value, 10) || 0);
+        const isExtendedBreach = document.getElementById('calcExtendedBreach').checked;
+
+        const dailyFine = baseAmount * rate;
+        const rawFine = dailyFine * days;
+        const capAmount = baseAmount * 0.2;
+        const hitCap = rawFine >= capAmount && capAmount > 0;
+        const finalFine = isExtendedBreach ? rawFine : Math.min(rawFine, capAmount);
+
+        document.getElementById('resDailyFine').textContent = `${formatCurrency(dailyFine)} / 日`;
+        document.getElementById('resCapAmount').textContent = isExtendedBreach
+          ? '不適用（第 8.7.6 條無上限）'
+          : formatCurrency(capAmount);
+        document.getElementById('resFinalFine').textContent = formatCurrency(finalFine);
+
+        const alerts = [];
+        if (isExtendedBreach) {
+          alerts.push(
+            '<div class="p-2 rounded-lg bg-red-100 border border-red-300 text-red-900 font-bold">⚠️ 已啟用第 8.7.6 條加嚴情境：展延後再逾期不受 20% 上限限制，全額作為懲罰性損害賠償。</div>'
+          );
+        } else if (hitCap) {
+          alerts.push(
+            '<div class="p-2 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-bold">🔔 已觸及 20% 違約金上限！甲方得檢討解除/終止該工委單或契約。</div>'
+          );
+        }
+
+        if (typeKey === 'warranty' && hitCap) {
+          alerts.push(
+            '<div class="p-2 rounded-lg bg-red-700 text-white font-bold">🛡️ 保固件觸及 20% 上限特權：乙方須「退還該品項全部修理價款」，甲方並得另行招商代修、要求乙方支付全額額外修復費！</div>'
+          );
+        } else if (typeKey === 'warranty') {
+          alerts.push(
+            '<div class="text-slate-600">提示：保固件送修須於 5 工作天內備忘錄通報；達 20% 上限須退回全額修理款。</div>'
+          );
+        }
+
+        alerts.push(
+          '<div class="text-slate-600">提示：依第 20.3 條，第 17.7 條違約金已辦理法院公證，得逕付強制執行或自貨款扣抵。</div>'
+        );
+
+        document.getElementById('resPenaltyAlerts').innerHTML = alerts.join('');
+      }
+
+      /* ============================================================
+         5. 全域跨分頁搜尋索引建置與檢索邏輯
+         ============================================================ */
+      function buildSearchIndex() {
+        const records = [];
+
+        // 1. 契約架構
+        CONTRACT_HIERARCHY.forEach((h) => {
+          records.push({
+            source: `分頁 1｜契約優先順位 #${h.rank}`,
+            tab: 'tab-architecture',
+            title: h.title,
+            content: `${h.pages}｜${h.summary}`,
+            tags: h.tags,
+            trump: h.trump,
+          });
+        });
+
+        // 2. 附錄 D 各條款
+        APPENDIX_D_SECTIONS.forEach((sec) => {
+          sec.clauses.forEach((c) => {
+            records.push({
+              source: `分頁 2｜附錄 D ${sec.num} ${sec.title}`,
+              tab: 'tab-appendix-d',
+              title: `第 ${c.code} 條 ${c.name}`,
+              content: c.detail,
+              tags: c.tags,
+              trump: c.trump,
+            });
+          });
+        });
+
+        // 3. 附錄 F 各作業程序
+        APPENDIX_F_DATA.forEach((cat) => {
+          cat.items.forEach((item) => {
+            records.push({
+              source: `分頁 3｜附錄 F ${cat.catName}`,
+              tab: 'tab-appendix-f',
+              title: item.title,
+              content: item.points,
+              tags: item.tags,
+              trump: Boolean(item.trump),
+            });
+          });
+        });
+
+        // 4. 罰則速查表
+        PENALTY_TABLE_DATA.forEach((p) => {
+          records.push({
+            source: `分頁 4｜甲方罰則速查表（第 ${p.code} 條）`,
+            tab: 'tab-penalties',
+            title: `${p.code}：${p.type}`,
+            content: `計罰標準：${p.fine}。特殊效力：${p.effect}`,
+            tags: p.tags,
+            trump: p.tags.includes('trump'),
+          });
+        });
+
+        // 5. 通用條款
+        GENERAL_TERMS.forEach((t) => {
+          records.push({
+            source: '分頁 5｜國防部內購勞務採購契約通用條款',
+            tab: 'tab-general-submittals',
+            title: `${t.num} ${t.name}`,
+            content: t.note,
+            tags: t.highlight ? ['trump', 'penalty'] : ['maintenance'],
+            trump: Boolean(t.highlight),
+          });
+        });
+
+        // 6. 指定送審文件
+        SUBMITTAL_DOCS.forEach((d) => {
+          records.push({
+            source: '分頁 5｜指定送審文件追蹤表（附錄 F 附表 2）',
+            tab: 'tab-general-submittals',
+            title: d.doc,
+            content: `依據條款：${d.clause}｜辦理時機：${d.timing}`,
+            tags: ['maintenance', 'pricing'],
+            trump: false,
+          });
+        });
+
+        return records;
+      }
+
+      const SEARCH_INDEX = buildSearchIndex();
+
+      function runGlobalFilter() {
+        const q = currentSearch.trim();
+        const isFilterActive = q.length > 0 || currentTag !== 'all';
+
+        const resultsSection = document.getElementById('searchResultsSection');
+        const mainTabsWrapper = document.getElementById('mainTabsWrapper');
+        const clearBtn = document.getElementById('clearSearchBtn');
+
+        clearBtn.classList.toggle('hidden', q.length === 0);
+
+        if (!isFilterActive) {
+          resultsSection.classList.add('hidden');
+          mainTabsWrapper.classList.remove('hidden');
+          return;
+        }
+
+        const qLower = q.toLowerCase();
+        const matches = SEARCH_INDEX.filter((rec) => {
+          const tagOk = currentTag === 'all' || rec.tags.includes(currentTag);
+          if (!tagOk) return false;
+          if (!qLower) return true;
+          const haystack = `${rec.source} ${rec.title} ${rec.content}`.toLowerCase();
+          return haystack.includes(qLower);
+        });
+
+        resultsSection.classList.remove('hidden');
+        mainTabsWrapper.classList.add('hidden');
+
+        document.getElementById('searchResultCount').textContent = matches.length;
+        const summaryParts = [];
+        if (q) summaryParts.push(`關鍵字「${q}」`);
+        if (currentTag !== 'all') {
+          const activeTagBtn = document.querySelector(`.tag-btn[data-tag="${currentTag}"]`);
+          if (activeTagBtn) summaryParts.push(`標籤「${activeTagBtn.textContent.trim()}」`);
+        }
+        document.getElementById('searchResultSummary').textContent =
+          `跨分頁檢索：${summaryParts.join(' ＋ ')}，共找到 ${matches.length} 筆符合條文`;
+
+        const grid = document.getElementById('searchResultsGrid');
+        if (matches.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+              <div class="text-2xl mb-2">🔍</div>
+              <div class="text-sm font-bold text-slate-800">查無符合條件的契約條文</div>
+              <p class="text-xs text-slate-500 mt-1">請嘗試更換關鍵字（例如：73%、保固、重複故障、90萬、3倍、公證、MDM）或重置篩選標籤。</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = matches.map((m) => `
+          <div class="bg-white rounded-2xl shadow-sm border ${m.trump ? 'border-amber-300' : 'border-slate-200'} p-4 flex flex-col justify-between gap-3 hover:shadow-md transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${highlightText(m.source, q)}</span>
+                ${m.trump ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">🛡️ 甲方王牌</span>' : ''}
+              </div>
+              <h4 class="text-sm sm:text-base font-extrabold text-navy-900">${highlightText(m.title, q)}</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${highlightText(m.content, q)}</p>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <button
+                type="button"
+                class="jump-tab-btn font-bold text-navy-700 hover:text-amber-600 transition"
+                data-jump-tab="${m.tab}"
+              >
+                前往所屬分頁 →
+              </button>
+              <button
+                type="button"
+                class="copy-search-btn font-semibold text-slate-500 hover:text-navy-900 transition"
+                data-copy-title="${escapeHtml(m.title)}"
+                data-copy-text="【${escapeHtml(m.source)}｜${escapeHtml(m.title)}】\n${escapeHtml(m.content)}"
+              >
+                複製內容
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        // 綁定跳轉分頁與複製按鈕
+        grid.querySelectorAll('.jump-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.dataset.jumpTab;
+            resetAllFilters();
+            switchTab(targetTab);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        grid.querySelectorAll('.copy-search-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyTextToClipboard(btn.dataset.copyText, btn.dataset.copyTitle);
+          });
+        });
+      }
+
+      function resetAllFilters() {
+        currentSearch = '';
+        currentTag = 'all';
+        document.getElementById('globalSearchInput').value = '';
+        updateTagButtonsUI();
+        runGlobalFilter();
+      }
+
+      /* ============================================================
+         6. 分頁切換與 UI 控制綁定
+         ============================================================ */
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== tabId);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          if (isActive) {
+            btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+            btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+          } else {
+            btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+            btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+          }
+        });
+      }
+
+      function updateTagButtonsUI() {
+        document.querySelectorAll('.tag-btn').forEach((btn) => {
+          const isSelected = btn.dataset.tag === currentTag;
+          if (isSelected) {
+            btn.classList.add('ring-2', 'ring-offset-1', 'ring-navy-700', 'scale-[1.02]');
+            if (btn.dataset.tag === 'all') {
+              btn.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
+              btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+            }
+          } else {
+            btn.classList.remove('ring-2', 'ring-offset-1', 'ring-navy-700', 'scale-[1.02]');
+            if (btn.dataset.tag === 'all') {
+              btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+              btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+            }
+          }
+        });
+      }
+
+      /* ============================================================
+         7. 初始化與事件監聽
+         ============================================================ */
+      function init() {
+        // 初次渲染所有分頁內容
+        renderArchitecture();
+        renderAppendixD(false);
+        renderAppendixF('all');
+        renderPenaltyTable();
+        renderGeneralTerms();
+        renderSubmittals('all');
+        updateFlightCalc();
+        updatePenaltyCalc();
+        switchTab('tab-architecture');
+        updateTagButtonsUI();
+
+        // 分頁按鈕事件
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // 全域搜尋輸入事件
+        const searchInput = document.getElementById('globalSearchInput');
+        searchInput.addEventListener('input', (e) => {
+          currentSearch = e.target.value;
+          runGlobalFilter();
+        });
+
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+          currentSearch = '';
+          searchInput.value = '';
+          runGlobalFilter();
+          searchInput.focus();
+        });
+
+        // 熱門關鍵字快速點擊
+        document.querySelectorAll('.quick-kw-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentSearch = btn.dataset.quickKw;
+            searchInput.value = currentSearch;
+            runGlobalFilter();
+          });
+        });
+
+        // 快速標籤篩選事件
+        document.querySelectorAll('.tag-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentTag = btn.dataset.tag;
+            updateTagButtonsUI();
+            runGlobalFilter();
+          });
+        });
+
+        // 清除篩選返回分頁
+        document.getElementById('resetFilterBtn').addEventListener('click', resetAllFilters);
+
+        // 分頁 2：全部展開 / 全部收合 / 僅看王牌
+        document.getElementById('expandAllDBtn').addEventListener('click', () => {
+          document.querySelectorAll('#appendixDContainer .accordion-item').forEach((item) => {
+            item.classList.add('accordion-open');
+            item.querySelector('.accordion-body').classList.remove('hidden');
+            item.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'true');
+          });
+        });
+
+        document.getElementById('collapseAllDBtn').addEventListener('click', () => {
+          document.querySelectorAll('#appendixDContainer .accordion-item').forEach((item) => {
+            item.classList.remove('accordion-open');
+            item.querySelector('.accordion-body').classList.add('hidden');
+            item.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.getElementById('onlyTrumpToggle').addEventListener('change', (e) => {
+          renderAppendixD(e.target.checked);
+        });
+
+        // 分頁 3：附錄 F 類別篩選
+        document.querySelectorAll('.fcat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentFCat = btn.dataset.fcat;
+            document.querySelectorAll('.fcat-btn').forEach((b) => {
+              const active = b.dataset.fcat === currentFCat;
+              b.className = active
+                ? 'fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white'
+                : 'fcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+            renderAppendixF(currentFCat);
+          });
+        });
+
+        // 分頁 4：試算器即時計算事件
+        document.getElementById('calcFlightYear').addEventListener('change', updateFlightCalc);
+        document.getElementById('calcActualHours').addEventListener('input', updateFlightCalc);
+        document.getElementById('calcPenaltyType').addEventListener('change', updatePenaltyCalc);
+        document.getElementById('calcBaseAmount').addEventListener('input', updatePenaltyCalc);
+        document.getElementById('calcOverdueDays').addEventListener('input', updatePenaltyCalc);
+        document.getElementById('calcExtendedBreach').addEventListener('change', updatePenaltyCalc);
+
+        // 分頁 5：送審文件週期篩選
+        document.querySelectorAll('.cycle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentSubmittalCycle = btn.dataset.cycle;
+            document.querySelectorAll('.cycle-btn').forEach((b) => {
+              const active = b.dataset.cycle === currentSubmittalCycle;
+              b.className = active
+                ? 'cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition'
+                : 'cycle-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition';
+            });
+            renderSubmittals(currentSubmittalCycle);
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
